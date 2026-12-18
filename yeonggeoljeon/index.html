@@ -1096,7 +1096,7 @@ article{padding:17px;font-size:13px;border-radius:14px}.sheetbar{padding:10px 0;
 <section id="menu">
 <header><div class="brand"><svg width="28" height="32" viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M16 2L30 7V18Q29 26 16 34Q3 26 2 18V7Z"/><path d="M11 24L16 14L21 24M13 21H19M11 10Q7 14 11 18M21 10Q25 14 21 18"/><circle cx="16" cy="14" r="1.5"/></svg><div>문지캠퍼스<span>KAIST · MUNJI</span></div></div><div class="tools"><button id="brief">연구 브리핑</button><button id="setup">설정 · 조작</button><button id="wide" title="전체 화면" aria-label="전체 화면"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 20 20"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg></button></div></header>
 <main>
-<div class="identifier"><i></i> 비상 통신 복구 <em>V 9.7</em></div>
+<div class="identifier"><i></i> 비상 통신 복구 <em>V 9.8</em></div>
 <h1 aria-label="중견간부생존전략">중견간부<br><span>생존전략</span></h1>
 <p>좀비와 정령을 피해 배터리 3개를 확보하세요.<br>본관에서 중견간부의 목소리와 개선안을 전송하세요.</p>
 <div class="mainActions"><button id="start">임무 시작 <span>▶</span></button><button id="sprint"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 2H13M10 7V11L13 13M15 6L17 4"/><circle cx="10" cy="11.4" r="7.1"/></svg> 3분 도전</button></div>
@@ -1944,6 +1944,57 @@ body:has(#hud.board97) .earned95{display:none}
 #hud #pond95pick.seats97 nav button[aria-pressed=true]{color:#ffde85;background:#4c3932;border-color:#f6c866;box-shadow:none}
 #hud #pond95pick.seats97 footer{word-break:keep-all}
 @media(max-height:370px){#hud #pond95pick.seats97 div{gap:7px;padding:7px}#hud #pond95pick.seats97 nav button{padding:4px;min-height:36px}#hud #pond95pick.seats97 nav{gap:4px}}
+#hud .format98{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:5px 5px 6px;align-items:center;background:#051c2c;border:1px solid #30596a;border-radius:15px}
+#hud #duel93 #cup95 .format98 button,#hud #draw97 .format98 button{display:flex;align-items:center;justify-content:center;gap:7px;padding:5px 6px;border-radius:10px;min-height:37px;border:1px solid #3c6274;color:#c2d8e1;font:750 14px/1.2 system-ui;letter-spacing:-.3px;background:#173444;box-shadow:none;white-space:nowrap;cursor:pointer}
+#hud .format98 button i{height:12px;width:12px;border-radius:50%;border:1.5px solid currentColor;background:none}
+#hud #duel93 #cup95 .format98 button[aria-pressed=true],#hud #draw97 .format98 button[aria-pressed=true]{color:#062932;border-color:#91ffdb;background:linear-gradient(111deg,#a4f9bf,#61ddcc);font-weight:900}
+#hud .format98 button[aria-pressed=true] i{background:#10384a;box-shadow:inset 0 0 0 2px #99f9cc}
+#hud .format98 small{grid-column:1/-1;display:block;text-align:center;color:#bdd9e1;font:600 12px/1.4 system-ui}
+#hud .format98 button:focus-visible{outline:2px solid #ffdb86;outline-offset:-3px}
+#hud .format98 button:active{transform:translateY(1px)}
+#hud #draw97 .sheet97 small,#hud #cup95 small{margin:0}
+#hud #draw97 #pickMate97 button small{margin:1px 0 3px}
+#hud #draw97 .cupfoot97 small{margin:4px 1px}
+#hud #draw97 .head97 small{margin:3px 0 4px}
+#hud #duel93 .trophy95{width:max-content;max-width:94vw;text-align:center;gap:4px;padding:14px 19px;white-space:nowrap}
+#hud #duel93 .trophy95 small{margin:0}
+#hud #duel93 .trophy95 strong{font:900 17px/1.2 system-ui;color:#ffd782}
+#hud #cup95 .card95{grid-auto-rows:max-content}
+#hud.cupSingle98 #choose93{display:none!important}
+#hud #draw97 .sheet97:has(.tree97) .format98{grid-column:1/-1}
+@media(max-height:600px){
+ #hud .format98{padding:3px;border-radius:11px;gap:3px}
+ #hud #duel93 #cup95 .format98 button,#hud #draw97 .format98 button{min-height:30px;font-size:13px;border-radius:8px}
+ #hud .format98 small{font-size:11px}
+ #hud #cup95 .card95{gap:6px;padding-block:9px}
+}
+@media(max-height:475px) and (orientation:landscape){
+ #hud .format98{grid-template-columns:1fr 1.14fr 1.9fr}
+ #hud .format98 small{grid-column:auto;font-size:10px;line-height:1.2;text-wrap:balance;word-break:keep-all}
+ #hud #duel93 #cup95 .format98 button,#hud #draw97 .format98 button{padding:3px;font-size:12px;gap:4px}
+ #hud #draw97 .sheet97:has(.tree97) .ribbon97 small{display:none}
+}
+@media(max-height:378px) and (orientation:landscape){
+ #hud #draw97 .sheet97:has(.tree97) .tree97{grid-row:3/6}
+ #hud #draw97 .sheet97:has(.tree97){grid-template-rows:auto auto auto auto auto}
+ #hud #draw97 .sheet97:has(.tree97) .commands97 button{min-height:29px;padding-block:3px}
+ #hud #duel93 #cup95 .card95{gap:4px;padding-block:6px}
+}
+@media(max-width:380px){
+ #hud #duel93 #cup95 .format98 button,#hud #draw97 .format98 button{padding-inline:3px;gap:4px;font-size:13px}
+ #hud .format98 small{font-size:11px}
+}
+@media(max-height:440px) and (orientation:landscape){
+ #hud #draw97 .sheet97:has(.tree97){display:grid;grid-template-columns:minmax(0,1fr) 126px;grid-template-rows:auto auto auto auto auto;gap:4px 8px}
+ #hud #draw97 .sheet97:has(.tree97) .head97{grid-column:span 2}
+ #hud #draw97 .sheet97:has(.tree97) .tree97{grid-row:3/6;grid-column:1}
+ #hud #draw97 .sheet97:has(.tree97) .commands97{flex-direction:column;gap:4px;align-items:stretch}
+ #hud #draw97 .sheet97:has(.tree97) .ribbon97{justify-content:center}
+ #hud #draw97 .sheet97:has(.tree97) .ribbon97 strong{font-size:11px}
+ #hud #draw97 .sheet97:has(.tree97) .commands97 button{min-height:29px;padding-block:3px}
+ #hud #draw97 .sheet97 .exit97{min-height:26px;padding:2px}
+ #hud #duel93 #cup95 #rounds95>div{padding-block:3px;min-height:86px}
+}
 </style><section id="wardrobe" hidden><button id="backLobby">‹　돌아가기</button>
 <div class="dressing">
 <div id="prep" class="identifier"></div><h2>출동 준비</h2>
@@ -2069,7 +2120,7 @@ if(o.shade){let cc=pixels[j],v=1-(col>>>24)*(o.fade92??1)/300;pixels[j]=0xff0000
 zbuf[j]=q;pixels[j]=0xff000000|(((col&255)*red)|0)|((((col>>>8)&255)*gr)<<8)|((((col>>>16)&255)*bl)<<16)
 }}}
 }}
-function render(sc,camera){pondLens92=(camera.userData?.duo94||camera.userData?.pond92||['shuttle','snow92','artist92'].includes(app90.kind))?camera.fov:0;
+function render(sc,camera){pondLens92=(camera.userData?.duo94||camera.userData?.single98||camera.userData?.pond92||['shuttle','snow92','artist92'].includes(app90.kind))?camera.fov:0;
 const indoor=sc.userData?.win97||inside80&&sc===inside80.scene;if(sc!==S&&!indoor)return;const C=camera;snowy92=!indoor&&$('sky').selectedIndex===5;if(!indoor)frost92.tick(performance.now(),snowy92)
 let sky=skyPick(),stamp=[p.x,p.y,p.z,C.rotation.y,C.rotation.x,$('sky').selectedIndex,mode].join('/')
 if(stamp===previous&&(mode=='menu'||mode=='panel'||topView))return;previous=stamp
@@ -2111,7 +2162,7 @@ for(let o of dynamic)draw(o,1)
 offX95=offY95=pondLens92=0;ctx.putImageData(fb,0,0);return
 }
 for(let o of scene){
-if(camera.userData?.duo94&&o.center.x>-92.604&&o.center.x< -82&&o.center.z>6&&o.center.z<32)continue
+if((camera.userData?.duo94||camera.userData?.single98)&&o.center.x>-92.604&&o.center.x< -82&&o.center.z> -12&&o.center.z<32)continue
 draw(o,lum)
 }
 if(snowy92)frost92.softTrail(build,draw)
@@ -8142,7 +8193,7 @@ const table=['0','15','30','40']
 return ended?'세트 종료':tie()?'TB '+x+' : '+y:Math.min(x,y)>=3?x===y?'듀스':x>y?'어드밴티지 나':'어드밴티지 상대':table[x]+' : '+table[y]
 }
 return {add,text,reset,tie,cpu,get done(){return ended},get won(){return a>b},get even(){return !((x+y)%2)},get n(){return x+y},
-get games(){return a+' : '+b},get game(){return game},get swap(){return swap},get fresh(){return a+b+x+y===0}}
+get scores(){return [a,b]},get games(){return a+' : '+b},get game(){return game},get swap(){return swap},get fresh(){return a+b+x+y===0}}
 }
 // Both players use the same overhead contact. Grip is in metres in player-local space.
 function overhead93(t){
@@ -8190,7 +8241,7 @@ try{return JSON.parse(localStorage.getItem(k))}catch{return null}
 function collect(){
 const fish=read('munji.pond.catches.90'),seen=Array.from({length:7},(_,i)=>num(fish?.[i]?.[0]))
 const species=seen.filter(Boolean).length,total=seen.reduce((a,b)=>a+b,0)
-const career=read('moon.munji95.tt'),cup=read('moon.munji95.tn'),wins97=num(read('moon.cup.doubles.97')?.wins)
+const career=read('moon.munji95.tt'),cup=read('moon.munji95.tn'),wins97=num(read('moon.cup.doubles.97')?.wins)+num(read('moon.cup.doubles.97.set')?.wins)
 const ping=Math.max(...[0,1,2].map(i=>num(read('moon-court.93.tt'+i+'.4')?.pts)))
 const gym=Math.max(num(read('munji.four.96.0')),num(read('munji.four.96.1')))
 const shelf=read('moonji.market.95')
@@ -8208,7 +8259,7 @@ if(/^moon-court\.94\.double\.[0-5]-[0-6]-[0-6]\.[01]$/.test(k))team+=num(read(k)
 return [
 [species>0,species>=3,species>=6||seen[6],species+'/7종 · '+total+'마리','세 종류 낚기','여섯 종류 또는 백상아리'],
 [ttwins>0||ping>=3,ping>=8||num(career?.r),ping>=20||num(career?.wins),'연속전 '+ping+'점 · 문지컵 '+num(career?.wins)+'회 우승','연속전 8점 또는 문지컵 1승','연속전 20점 또는 문지컵 우승'],
-[wins+team>0,wins+team>=1,wins+team>=3||num(cup?.wins)||wins97,'단식 '+wins+'승 · 복식 '+team+'승'+(wins97?' · 복식컵 '+wins97+'회 우승':''),'단식이나 복식에서 1승','통산 3승 또는 문지컵 우승'],
+[wins+team>0,wins+team>=1,wins+team>=3||num(cup?.wins)||num(read('moon.munji95.tn.set')?.wins)||wins97,'단식 '+wins+'승 · 복식 '+team+'승'+(wins97?' · 복식컵 '+wins97+'회 우승':''),'단식이나 복식에서 1승','통산 3승 또는 문지컵 우승'],
 [gym>0,gym>=200,gym>=320,'4종 대결 '+gym+' / 400점','4종 대결 200점','4종 대결 320점'],
 [foods>0,foods>=4||best>=500,foods>=12||best>=1000,'조리 '+foods+'종 · 포장 '+best+'점','조리 4종 또는 포장 500점','조리 12종 또는 포장 1,000점']
 ]
@@ -8642,18 +8693,53 @@ try{R.render(scene,cam)}finally{p.add(a);q.add(b)}
 return {begin,close,tick,render,get active(){return !!prev}}
 })()
 
+const format98=(()=>{
+ const label=set=>set?'1세트 · 6게임':'5점 선취'
+ const read=pair=>{try{return localStorage.getItem('moon.format98.'+pair)==='set'}catch{return false}}
+ const remember=(pair,set)=>{try{localStorage.setItem('moon.format98.'+pair,set?'set':'quick')}catch{}}
+ function picker(set){
+   return '<div class="format98" role="group" aria-label="문지컵 경기 방식">'+[false,true].map(on=>
+     '<button type="button" data-mode98="'+(on?'set':'quick')+'" aria-pressed="'+(set===on)+'"><i></i>'+label(on)+'</button>'
+   ).join('')+'<small>'+(set?'15·30·40 및 듀스  /  6대6 타이브레이크':'먼저 5점을 따면 승리  /  듀스 없음')+'</small></div>'
+ }
+ function valid(v,set){
+   if(!Array.isArray(v)||v.length!==2||!v.every(n=>Number.isInteger(n)&&n>=0))return false
+   const h=Math.max(...v),l=Math.min(...v)
+   return set?h===6&&l<=4||h===7&&(l===5||l===6):h===5&&l<5
+ }
+ // Simulate the other half of the draw with the same point rules as the live court.
+ function match(chance,set){
+   if(set){
+     const game=tennisSet93()
+     for(let i=0;!game.done;i++)game.add(i<1024?Math.random()<chance:chance>=.5)
+     return game.scores
+   }
+   const a=[0,0]
+   while(a[0]<5&&a[1]<5)a[Math.random()<chance?0:1]++
+   return a
+ }
+ function score(set,doubles){
+   const point=set.text().replace('어드밴티지 나',doubles?'AD 우리':'AD 나').replace('어드밴티지 상대','AD 상대')
+   return '게임 '+set.games+'  │  '+point
+ }
+ return {read,remember,label,picker,valid,match,score}
+})()
+
 const duo97=(()=>{
 // Our team is always A1. A completed half of the draw stays fixed across retries.
-const key='moon.cup.doubles.97',name=id=>id===-1?'나':guest97.name(id)
+let full98=format98.read('pair')
+const base98='moon.cup.doubles.97',memory98=new Map(),key98=()=>base98+(full98?'.set':'')
+const name=id=>id===-1?'나':guest97.name(id)
 const safe=v=>Number.isSafeInteger(v)&&v>=0&&v<1e8
-const valid=a=>Array.isArray(a)&&a.length===2&&a.every(n=>safe(n)&&n<=5)&&Math.max(...a)===5&&a[0]!==a[1]
-const victory=a=>a&&a[0]===5
+const valid=a=>format98.valid(a,full98)
+const victory=a=>a&&a[0]>a[1]
 let cup=null,wins=0,by=Array(6).fill(0),temp=false
 let panel,shirt,trophy,levels,single,playing=-1,pending=false,waiting=false
 const open=()=>!!panel&&!panel.hidden
 function restore(){
+cup=null;wins=0;by=Array(6).fill(0);temp=false
 try{
-const state=JSON.parse(localStorage.getItem(key))
+const state=memory98.get(key98())||JSON.parse(localStorage.getItem(key98()))
 if(!state)return
 if(safe(state.wins))wins=state.wins
 if(Array.isArray(state.by)&&state.by.length===6&&state.by.every(safe))by=state.by.slice()
@@ -8664,7 +8750,17 @@ cup=c
 }catch{temp=true}
 }
 function save(){
-try{localStorage.setItem(key,JSON.stringify({cup,wins,by}));temp=false}catch{temp=true}
+const data={cup,wins,by}
+memory98.set(key98(),data)
+try{localStorage.setItem(key98(),JSON.stringify(data));temp=false;memory98.delete(key98())}catch{temp=true}
+}
+function switch98(next){
+ if(full98===next)return
+ const draft=panel.dataset.scene==='board'&&cup&&!cup.a?cup.ids.slice():null
+ full98=next;format98.remember('pair',full98);restore()
+ if(!cup&&draft){cup={ids:draft,a:null,b:null,f:null};save()}
+ if(cup)board();else choose()
+ panel.querySelector('[data-mode98][aria-pressed=true]')?.focus({preventScroll:true})
 }
 const team=i=>!i?[-1,cup.ids[0]]:cup.ids.slice(2*i-1,2*i+1)
 const winner=(i,score)=>score?(victory(score)?i:i+1):-1
@@ -8675,9 +8771,8 @@ const label=()=>(playing===1?'결승':'준결승')
 const titles=teamId=>team(teamId).map(name).join(' · ')
 function simulate(i,j){
 const skill=t=>team(t).reduce((p,id)=>p+traits94(id).serve*.53+traits94(id).drive*.85,1)
-const x=skill(i),y=skill(j),chance=x/(x+y),a=[0,0]
-while(a[0]<5&&a[1]<5)a[Math.random()<chance?0:1]++
-return a
+const x=skill(i),y=skill(j),chance=x/(x+y)
+return format98.match(chance,full98)
 }
 function draw(id){
 if(!(id>=0&&id<6))return
@@ -8724,17 +8819,17 @@ function header(title){
 return '<header class="head97">'+trophy+'<div><small>MUNJI CUP &nbsp; / &nbsp; DOUBLES</small><strong>'+title+'</strong></div>'+(!waiting&&cup?'<button class="toSingle97" data-c97="single">단식컵</button>':'')+'<button data-c97="close" aria-label="대회 닫기">×</button></header>'
 }
 function footer(){
-return '<div class="cupfoot97"><small>통산 우승 <b>'+wins+'회</b></small><small>'+(temp?'이번 접속에서만 저장됩니다':'4팀 토너먼트 · 5점 선승')+'</small></div>'
+return '<div class="cupfoot97"><small>통산 우승 <b>'+wins+'회</b></small><small>'+(temp?'이번 접속에서만 저장됩니다':'4팀 토너먼트 · '+format98.label(full98))+'</small></div>'
 }
 function choose(){
 const styles=['강서브 · 포핸드','안정적인 수비','공격적인 발리','차분한 리턴','빠른 전위 플레이','편안한 랠리']
-setScene('choose','<div tabindex="-1" class="sheet97">'+header('복식 파트너 선택')+
+setScene('choose','<div tabindex="-1" class="sheet97">'+header('복식 파트너 선택')+format98.picker(full98)+
 '<p>파트너를 고르면 나머지 다섯 명과 초청 선수 이O현이 세 팀으로 나뉩니다.</p>'+
 '<div id="pickMate97">'+mates90.map((v,i)=>'<button data-c97="pick" data-n="'+i+'" aria-label="'+v+' 파트너로 선택">'+shirt(i)+'<strong>'+v+'</strong><em>'+levels[i]+'</em><small>'+(by[i]?'함께 우승 '+by[i]+'회':styles[i])+'</small></button>').join('')+'</div>'+
 '<div class="commands97"><button data-c97="'+(cup?'return':'single')+'">'+(cup?'기존 대진표':'단식 문지컵')+'</button><button class="bright97" data-c97="random">무작위 파트너</button></div>'+footer()+'</div>')
 }
 function row(i,n,score){
-const win=score&&score[n]===5
+const win=score&&score[n]>score[1-n]
 return '<div class="team97'+(i===0?' local97':'')+(win?' top97':'')+(score&&!win?' lost97':'')+'">'+
 (i<0?'<span class="vacant97">준결승 '+(n?'B':'A')+' 승자</span>':team(i).map(id=>'<span><i style="--c:#'+(id===-1?'8fffe1':guest97.color(id).toString(16).padStart(6,'0'))+'"></i>'+name(id)+'</span>').join(''))+
 '<b>'+(score?score[n]:'–')+'</b></div>'
@@ -8751,7 +8846,7 @@ const d=done(),champ=champion(),r=stage(),last=champ>=0
 const headline=d?'복식 문지컵 우승':last?'우승  ·  '+titles(champ):r?'결승 진출  ·  '+titles(0):'우리 팀  ·  '+titles(0)
 const text=d?titles(0)+'　·　함께 우승 '+by[cup.ids[0]]+'회':last?'같은 상대에게 다시 도전할 수 있습니다.':r?'결승 상대는 '+titles(winner(2,cup.b))+'입니다.':'준결승 B는 선수 기량에 따라 자동으로 진행됩니다.'
 const next=d?'시상식 다시 보기':(r?'결승':'준결승')+(last?' 재도전':' 시작')
-setScene('board','<div class="sheet97" tabindex="-1">'+header('복식 대진표')+
+setScene('board','<div class="sheet97" tabindex="-1">'+header('복식 대진표')+format98.picker(full98)+
 '<div class="ribbon97"><strong>'+headline+'</strong><small>'+text+'</small></div>'+
 '<div class="tree97"><div class="left97">'+node(0,cup.a)+node(2,cup.b)+'</div><div class="branch97"></div><div class="final97">'+node(4,cup.f)+'<div class="champ97">'+trophy+'<div><small>우승</small><strong>'+(last?titles(champ):'결승 승자')+'</strong></div></div></div></div>'+
 '<div class="commands97"><button data-c97="choose">'+(cup.a?'새 대회':'파트너 변경')+'</button>'+
@@ -8764,7 +8859,7 @@ if(!cup||done()||!rally80.active)return
 const round=stage(),ids=team(round===1?winner(2,cup.b):1)
 hide()
 if(!rally80.doubles([cup.ids[0],...ids],true)){board();return}
-duel93.choose(1)
+duel93.choose(full98?0:1)
 playing=round;pending=waiting=false
 $('hud').classList.add('run97')
 sound(520,.13,934)
@@ -8777,7 +8872,7 @@ if(!cup.b)cup.b=simulate(2,3)
 cup.f=victory(cup.a)?null:simulate(1,winner(2,cup.b))
 }else{
 cup.f=[a,b]
-if(a===5){wins++;by[cup.ids[0]]++}
+if(a>b){wins++;by[cup.ids[0]]++}
 }
 pending=true;save()
 }
@@ -8803,6 +8898,7 @@ panel.onclick=e=>{
 if(mode!=='play')return
 const el=e.target.closest('button')
 if(!el||!panel.contains(el))return
+if(el.dataset.mode98)return switch98(el.dataset.mode98==='set')
 const k=el.dataset.c97
 if(k==='pick')draw(+el.dataset.n)
 else if(k==='random')draw(Math.floor(Math.random()*6))
@@ -8845,6 +8941,7 @@ return '<svg class="jersey94" width="46" height="46" viewBox="0 0 50 46" aria-hi
 '<text x="25" y="32" font-size="15" text-anchor="middle" font-weight="900" font-family="system-ui,sans-serif" fill="#fff">'+(id+1)+'</text></svg>'
 }
 // Small knock-out cups. Keep the current round if the player leaves the court.
+let singlesFull98=format98.read('solo'),lastMode98=false
 let running95=false,season95,card95,win95=false,last95='',message95='',name95='',cupKey95='',badge95='',state95=-1,main95
 const tiles95=['8강','준결승','결승']
 const cupIds95=[5,2,0]
@@ -8852,7 +8949,7 @@ const trophy95='<svg viewBox="0 0 40 40" width="28" height="28" fill="none" aria
 function cupBuild95(){
 sw94.insertAdjacentHTML('beforeend','<button id="cupTN95">문지컵</button>')
 menu.insertAdjacentHTML('beforebegin','<div id="tt95" hidden><button id="eleven95">11점전</button><button id="streak96">연속전</button><button id="cupPP95">문지컵</button></div>')
-panel.insertAdjacentHTML('beforeend','<div id="cup95" hidden role="dialog" aria-modal="true" aria-labelledby="cupTitle95"><div class="card95"><header>'+trophy95+'<b id="cupTitle95"></b><button aria-label="대회 닫기" id="closeCup95">×</button></header><div id="scores95"></div><div id="rounds95"></div><p id="caption95"></p><button id="startCup95"></button></div></div>')
+panel.insertAdjacentHTML('beforeend','<div id="cup95" hidden role="dialog" aria-modal="true" aria-labelledby="cupTitle95"><div class="card95"><header>'+trophy95+'<b id="cupTitle95"></b><button aria-label="대회 닫기" id="closeCup95">×</button></header><div id="pickSingle98" hidden></div><div id="scores95"></div><div id="rounds95"></div><p id="caption95"></p><button id="startCup95"></button></div></div>')
 card95=$('cup95')
 duo97.build(jersey94,trophy95,levels,cupShow95)
 $('cupPP95').onclick=cupShow95
@@ -8864,6 +8961,14 @@ $('quickCup97').onclick=()=>{closeLobby94();duo97.show()}
 $('eleven95').onclick=()=>change(3); $('streak96').onclick=()=>change(4)
 $('closeCup95').onclick=closeCup95
 $('startCup95').onclick=playCup95
+$('pickSingle98').onclick=e=>{
+ const b=e.target.closest('[data-mode98]')
+ if(!b||pp||card95.hidden)return
+ singlesFull98=b.dataset.mode98==='set'
+ format98.remember('solo',singlesFull98)
+ cupShow95()
+ $('pickSingle98').querySelector('[aria-pressed=true]')?.focus({preventScroll:true})
+}
 card95.onclick=e=>{if(e.target===card95)closeCup95()}
 window.addEventListener('keydown',e=>{
 if(card95.hidden)return
@@ -8879,11 +8984,14 @@ card95.hidden=true;$('hud').classList.remove('cup95');return true
 }
 function readCup95(){
 const id=pp?'tt':'tn'
-cupKey95='moon.munji95.'+id
+cupKey95='moon.munji95.'+id+(!pp&&singlesFull98?'.set':'')
 let save
 try{save=JSON.parse(localStorage.getItem(cupKey95)||'{}')}catch{}
 season95={r:cap(Math.floor(Number(save?.r)||0),0,2),wins:+save?.wins||0,streak:+save?.streak||0,best:+save?.best||0}
 name95=pp?'탁구':'테니스 단식'
+if(!pp&&Array.isArray(save?.rounds))season95.rounds=save.rounds.slice(0,3).map(v=>format98.valid(v,singlesFull98)?v:null)
+$('pickSingle98').hidden=pp
+$('pickSingle98').innerHTML=pp?'':format98.picker(singlesFull98)
 $('pairSwitch97').hidden=pp
 card95.classList.toggle('pp97',pp)
 }
@@ -8896,9 +9004,10 @@ $('scores95').innerHTML='<div>우승 <b>'+s.wins+'회</b></div><div>연승 <b>'+
 $('rounds95').innerHTML=tiles95.map((t,i)=>{
 const id=cupIds95[i]
 const crest=pp?'<svg width="44" height="44" viewBox="0 0 48 48"><g transform="rotate(37 24 24)"><rect x="20" y="24" rx="2" width="8" height="22" fill="#eaba7a"/><ellipse cx="24" cy="17" rx="15" ry="16" fill="'+['#30b89a','#5086e0','#ee6347'][i]+'"/><path d="M15 26H33L29 31H19Z" fill="#532a22"/></g><circle cx="11" cy="13" r="5" fill="#fff"/></svg>':jersey94(id)
-return '<div class="'+(i===s.r?'next':i<s.r?'pass':'')+'"><small>'+t+'</small>'+crest+'<b>'+(pp?(i+1)+'번 탁구대':mates90[id])+'</b><small>'+(pp?['코스 연습','회전 공략','속공 대결'][i]:['안정적인 리턴','날카로운 각도','강서브'][i])+'</small><em>'+(i===s.r?'이번 경기':i<s.r?'✓ 승리':'대기')+'</em></div>'
+return '<div class="'+(i===s.r?'next':i<s.r?'pass':'')+'"><small>'+t+'</small>'+crest+'<b>'+(pp?(i+1)+'번 탁구대':mates90[id])+'</b><small>'+(pp?['코스 연습','회전 공략','속공 대결'][i]:['안정적인 리턴','날카로운 각도','강서브'][i])+'</small><em>'+(i===s.r?'이번 경기':i<s.r?(s.rounds?.[i]?'✓ '+s.rounds[i].join(' : '):'✓ 승리'):'대기')+'</em></div>'
 }).join('')
-$('caption95').textContent=(message95?message95+'  ·  ':'')+'5점 선승, 세 경기에서 이기면 우승합니다. 져도 같은 상대에게 다시 도전할 수 있어요.'
+const note=message95&&(pp||lastMode98===singlesFull98)?message95:''
+$('caption95').textContent=pp?(note?note+'  ·  ':'')+'5점 선승, 세 경기에서 이기면 우승합니다. 져도 같은 상대에게 다시 도전할 수 있어요.':note||(singlesFull98?'6게임 이상, 2게임 차로 승리합니다. 6대6에서는 7점 이상, 2점 차로 이겨야 합니다.':'8강부터 결승까지 세 경기를 치릅니다. 지면 같은 상대에게 다시 도전할 수 있어요.')
 $('startCup95').textContent=tiles95[s.r]+' 시작하기'
 idle();card95.hidden=false;$('hud').classList.add('cup95');$('startCup95').focus({preventScroll:true})
 }
@@ -8912,17 +9021,25 @@ endGym90();pickPing91(r,side)
 if(prev){g90.out91=prev;say81('done90','돌아가기')}
 }else rally80.opponent(cupIds95[r])
 readCup95()
-running95=true;badge95='문지컵 '+tiles95[r];change(1,true)
-help.textContent=badge95+'  ·  5점 선승'
+running95=true;badge95='문지컵 '+tiles95[r];change(!pp&&singlesFull98?0:1,true)
+if(!pp)$('hud').classList.add('cupSingle98')
+help.textContent=badge95+'  ·  '+format98.label(!pp&&singlesFull98)
 }
-function finishCup95(win,best){
+function finishCup95(win,best,result98){
+$('hud').classList.remove('cupSingle98')
 const s=season95
+lastMode98=singlesFull98
+if(!pp&&format98.valid(result98,singlesFull98)){
+ if(!s.r||!s.rounds)s.rounds=[]
+ s.rounds[s.r]=result98
+}
 s.best=Math.max(s.best,best)
 s.streak=win?s.streak+1:0
 const champion=win&&s.r===2
 if(win)s.r=(s.r+1)%3
 if(champion)s.wins++
 message95=champion?'문지컵 우승! 통산 '+s.wins+'회':win?tiles95[s.r]+' 진출!':'아쉽지만 재도전!'
+if(!pp&&result98)message95=result98.join(' : ')+'  ·  '+message95
 try{localStorage.setItem(cupKey95,JSON.stringify(s))}catch{}
 finish=message95
 sound(win?720:320,.24,champion?1738:win?1060:226)
@@ -8933,6 +9050,7 @@ panel.append(e);setTimeout(()=>e.remove(),2350)
 running95=false
 }
 function resetCup95(){
+$('hud').classList.remove('cupSingle98')
 closeCup95()
 running95=false;message95=badge95='';state95=-1;last95=''
 for(const e of panel.querySelectorAll('.trophy95'))e.remove()
@@ -8956,7 +9074,7 @@ b.classList.toggle('serve95',variant===0||variant===2)
 const c=pp?$('cupPP95'):$('cupTN95')
 c.classList.toggle('active95',running95||!!message95)
 c.textContent=message95?'결과 ›':!pp&&duo97.resume&&!running95?'컵 계속':team94?'복식컵':'문지컵'
-if(message95)help.textContent=message95+'  ·  결과를 누르세요'
+if(message95)help.textContent=pp?message95+'  ·  결과를 누르세요':'결과를 눌러 대진표 보기'
 state95=variant;oldStamp=''
 }
 
@@ -9081,7 +9199,7 @@ if(!e.repeat){if(key<3)trigger(key);else change(key-3)}
 }
 function trigger(i){if(active&&mode==='play'&&card95.hidden&&!review96.open)handler(i)}
 function change(i,cup=false){
-if(duo97.playing||duo97.open()||!active||!opening&&!solo||mode!=='play'||editing94||team94&&i===2||!card95.hidden||i>=3&&!pp)return
+if(running95&&!pp&&!cup||duo97.playing||duo97.open()||!active||!opening&&!solo||mode!=='play'||editing94||team94&&i===2||!card95.hidden||i>=3&&!pp)return
 if(!cup)resetCup95()
 restart(i);selector();sound(514+i*105,.09,805)
 }
@@ -9178,7 +9296,7 @@ function missed(){
 if(kind!==2)return
 pickup=0;convert()
 }
-function record(win,number){
+function record(win,number,result98){
 high=Math.max(high,number)
 if(finish)return
 if(kind===2){
@@ -9194,7 +9312,7 @@ const v=g90.mine
 rec.pts=Math.max(rec.pts||0,v)
 finish='연속전 '+v+'점  ·  최고 '+rec.pts+'점'
 }
-if(running95)finishCup95(win,high)
+if(running95)finishCup95(win,high,result98)
 try{localStorage.setItem(stats,JSON.stringify(rec))}catch{}
 layout()
 }
@@ -9225,7 +9343,7 @@ if(!active||!lights)return
 lights.visible=(solo?kind===0:kind===2)&&on
 if(lights.visible){lights.position.set(x,y,z);lights.scale.setScalar(1+.065*Math.sin(7*time))}
 }
-return {get solo(){return solo},scene95,get blocked95(){return duo97.open()||review96.open||!!card95&&!card95.hidden},get badge95(){return running95?badge95:""},dismiss94(){if(duo97.quit()||review96.close()||closeCup95())return true;if(!editing94)return false;closeLobby94();return true},get index(){return kind},choose:change,start,end,frame,judge,convert,missed,record,resetPoint,restart,pressure,targetRings,target,lane,
+return {get solo(){return solo},scene95,get blocked95(){return duo97.open()||review96.open||!!card95&&!card95.hidden},get cupResult98(){return !pp&&!!message95},results98:cupShow95,get badge95(){return running95?badge95:""},dismiss94(){if(duo97.quit()||review96.close()||closeCup95())return true;if(!editing94)return false;closeLobby94();return true},get index(){return kind},choose:change,start,end,frame,judge,convert,missed,record,resetPoint,restart,pressure,targetRings,target,lane,
 get label(){return running95?badge95:kind===4?'연속전':kind===3?'11점전':team94?(kind?'5점전':'한 세트'):modes[kind]},get hard(){return !solo&&kind===1},get drill(){return !solo&&kind===2},get need(){return kind===3?11:kind===1?5:3},
 get attempts(){return attempts},get result(){return finish},get verdict(){return lastVerdict},
 get tally(){return '표적 '+Math.min(8,attempts+1)+' / 8  ·  '+pts+'점'},where(){return sides[lane()+1]},
@@ -9514,7 +9632,7 @@ let name=f.by?nm(f.by):'내'
 const how=f.serve?'서브 에이스':f.smash?'스매시':f.attack?'강타':f.volley?'발리':f.style===1?'로브':f.style===0?'드롭':''
 info=(win?'우리 팀 득점':'상대 득점')+'  ·  '+name+' '+(how||'위닝샷')
 if(!quick&&set.game)info=set.tie()?set.game:(win?'우리 게임!':'상대 게임')+'  ·  '+set.games
-if(over){duel93.record(quick?ours>theirs:set.won,best);duo97.finish(ours,theirs)}
+if(over){duel93.record(quick?ours>theirs:set.won,best);duo97.finish(...(quick?[ours,theirs]:set.scores))}
 phase='point';t=0
 talk(1,win?(f.by===1?'좋았어!':'나이스 샷!'):'다음 공 가죠!')
 sound(win?841:239,.17,win?1052:154)
@@ -9737,7 +9855,7 @@ const go=own&&!f.locked&&delta<=f.window
 const teamName=nm(1)
 const key=matchMedia('(pointer:coarse)').matches?'탭':'스페이스'
 let top=quick?'복식  ·  우리 '+ours+' : '+theirs+' 상대  ·  5점전':'복식  ·  게임 '+set.games+'  │  '+set.text().replace('어드밴티지 나','어드밴티지 우리')
-if(duo97.playing)top='복식 '+duo97.label()+'  ·  우리 '+ours+' : '+theirs+' 상대  ·  5점전'
+if(duo97.playing)top='복식 '+duo97.label()+'  ·  '+(quick?'우리 '+ours+' : '+theirs+' 상대  ·  5점전':format98.score(set,true))
 let title=''
 if(phase==='ready'){
 title=(srv===0?'내':nm(srv))+' 서브  ·  '+key+' 시작'
@@ -9945,7 +10063,7 @@ return {x,z,d:distance(x,z)}
 function closer(){return lane(1).d<=lane(-1).d?1:-1}
 function swing(dir,force=0,skill=-1){
 if(!save)return false;
-if(phase==='final'){score=lost=best=heat93=0;singles93.reset();arena93.restart();newPoint();tick(0);return true}
+if(phase==='final'){if(arena93.cupResult98){arena93.results98();return true}score=lost=best=heat93=0;singles93.reset();arena93.restart();newPoint();tick(0);return true}
 if(phase==='serve'&&selfServe93()&&tap93<0){tap93=t/span;great=tap93>.661&&tap93<=.952;return true}
 if(phase==='point'||phase==='out'||queued)return false;
 const chosen=dir===1||dir===-1?dir:read();
@@ -10141,7 +10259,7 @@ if(won)lastB=life
 feedback=drill?arena93.verdict:won?(ace93?'스매시 득점!':'득점!'):'상대 득점'
 if(classic93()&&singles93.game)feedback=singles93.game
 if(solo93)feedback=won?(selfServe93()?(great?'정확한 서브!':'서브 성공!'):label(shot)+' 성공!'):(selfServe93()?'토스 후 노란 구간에서 쳐 보세요':'다음 공을 기다려 보세요')
-if(!swapping)arena93.record(classic93()?singles93.won:score>lost,best)
+if(!swapping)arena93.record(classic93()?singles93.won:score>lost,best,classic93()?singles93.scores:[score,lost])
 if(!drill){tennis.cheer?.(1-op,won?'나이스 샷!':'아깝다, 한 번 더!');sound(won?749:215,.15,won?1077:137)}
 }
 
@@ -10256,9 +10374,9 @@ if(phase==='out'&&burst93&&span-t<.73)b='포핸드 강타 준비!  ·  중앙으
 if(isServe&&bullet93)b='강서브 주의!  ·  리턴 준비'
 if(flying&&queued)b=great?'정확한 타이밍!':'스윙 준비'
 }
-if(arena93.badge95)a=arena93.badge95+'  ·  '+score+' : '+lost+'  '+mates90[skillId93()]
+if(arena93.badge95)a=isSet?'단식 '+arena93.badge95.slice(4)+'  ·  '+format98.score(singles93,false):arena93.badge95+'  ·  '+score+' : '+lost+'  '+mates90[skillId93()]
 if(isServe&&plan95>=0)b=['와이드  ·  반대편을 노리세요','중앙선  ·  스매시 충전 +1','강서브!  ·  다음 공 준비'][plan95]
-if(end&&arena93.result.includes('진출'))b=arena93.result+'  ·  결과 ›'
+if(end&&arena93.cupResult98)b=arena93.result+'  ·  결과 ›'
 return [a,b]
 }
 
@@ -10406,7 +10524,7 @@ g.reach(1,.238-.13*u,1.182+.571*u,.33-.086*u,false)
 }
 function view(){
 hand.visible=false;
-const ratio=C.aspect,tall=ratio<.88,cam=camera;
+const ratio=C.aspect,tall=ratio<.88,cam=camera;cam.userData.single98=true;
 const side=az-.79*framing;
 cam.aspect=ratio;
 if(thirdPerson){
@@ -12170,11 +12288,11 @@ modal(inside80.entry.name+'  /  '+inside80.level+'층',day81.book?'독서 시간
 return
 }
 if(rally80.paired){
-modal('캠퍼스 생활    /    일시 정지','테니스 복식','복식 문지컵에서는 파트너 한 명을 고르면 대진이 정해집니다. 준결승과 결승은 각 5점 선승입니다. 도중에 나가면 해당 라운드부터 다시 시작합니다.<p>서브 전에 전진·균형·후방을 눌러 파트너의 위치를 정하세요. X·C·V로도 바꿀 수 있습니다. 리턴 순서는 그대로 유지됩니다. 하늘색 고리는 내 공, 민트색 고리는 파트너가 받을 공입니다. 파트너가 움직이는 동안 비어 있는 쪽을 맡으세요. 앞으로 나가면 발리도 할 수 있습니다.</p><p>서브 순서는 나 → 상대 1 → 파트너 → 상대 2입니다. 한 세트는 게임마다, 5점전은 한 점마다 바뀝니다. 상대가 서브하면 정해진 한 사람만 리턴합니다.</p><p>왼쪽 패드 또는 WASD로 이동하세요. 화면 탭이나 스페이스로 스윙하고 J와 K로 백핸드와 포핸드를 고릅니다. X 드롭 · C 로브 · V 강타. 팀이 좋은 타이밍으로 두 번 받아치면 스매시를 쓸 수 있습니다.</p>')
+modal('캠퍼스 생활    /    일시 정지','테니스 복식','복식 문지컵에서는 파트너 한 명을 고르면 대진이 정해집니다. 5점 선취와 1세트 중 선택할 수 있습니다. 1세트는 6게임 이상, 2게임 차로 이기며 6대6부터 7점 타이브레이크를 치릅니다. 듀스와 타이브레이크에서는 2점 차로 승부가 납니다. 대회 기록은 방식별로 저장됩니다. 도중에 나가면 해당 라운드부터 다시 시작합니다.<p>서브 전에 전진·균형·후방을 눌러 파트너의 위치를 정하세요. X·C·V로도 바꿀 수 있습니다. 리턴 순서는 그대로 유지됩니다. 하늘색 고리는 내 공, 민트색 고리는 파트너가 받을 공입니다. 파트너가 움직이는 동안 비어 있는 쪽을 맡으세요. 앞으로 나가면 발리도 할 수 있습니다.</p><p>서브 순서는 나 → 상대 1 → 파트너 → 상대 2입니다. 한 세트는 게임마다, 5점전은 한 점마다 바뀝니다. 상대가 서브하면 정해진 한 사람만 리턴합니다.</p><p>왼쪽 패드 또는 WASD로 이동하세요. 화면 탭이나 스페이스로 스윙하고 J와 K로 백핸드와 포핸드를 고릅니다. X 드롭 · C 로브 · V 강타. 팀이 좋은 타이밍으로 두 번 받아치면 스매시를 쓸 수 있습니다.</p>')
 return
 }
 if(rally80.active){
-modal('캠퍼스 생활    /    일시 정지','테니스 단식','서브할 때 와이드로 상대를 바깥으로 유도하거나, 중앙선으로 스매시를 충전하거나, 강서브로 압박하세요. 문지컵 버튼을 누르면 단식과 복식 대회를 고를 수 있습니다. 단식은 8강부터 5점전으로 진행합니다. 한 세트는 6게임 선취, 2게임 차로 이깁니다. 듀스 뒤 2점 차, 6 대 6에서는 7점 타이브레이크도 2점 차입니다. 빠르게 즐기려면 5점전을 골라 보세요.<p>X 드롭 · C 로브 · V 강타. 노란 구간에서 두 번 잘 치면 스매시 기회가 옵니다. 표적전은 X 왼쪽 · C 중앙 · V 오른쪽. 4번 코트에서는 혼자 연습할 수 있습니다.</p><p>WASD·방향키 또는 왼쪽 패드로 이동하세요. J는 백핸드, K는 포핸드입니다. 앞으로 가면 발리 기회가 생깁니다. 스페이스바나 화면 탭은 공에 맞춰 스윙을 고릅니다. T 키로 경기를 마칠 수 있습니다.</p>')
+modal('캠퍼스 생활    /    일시 정지','테니스 단식','서브할 때 와이드로 상대를 바깥으로 유도하거나, 중앙선으로 스매시를 충전하거나, 강서브로 압박하세요. 문지컵 버튼을 누르면 단식과 복식 대회를 고를 수 있습니다. 단식은 8강부터 시작합니다. 5점 선취와 1세트 중 한 가지를 고르세요. 대회 진행 기록은 방식별로 저장됩니다. 한 세트는 6게임 선취, 2게임 차로 이깁니다. 듀스 뒤 2점 차, 6 대 6에서는 7점 타이브레이크도 2점 차입니다. 빠르게 즐기려면 5점전을 골라 보세요.<p>X 드롭 · C 로브 · V 강타. 노란 구간에서 두 번 잘 치면 스매시 기회가 옵니다. 표적전은 X 왼쪽 · C 중앙 · V 오른쪽. 4번 코트에서는 혼자 연습할 수 있습니다.</p><p>WASD·방향키 또는 왼쪽 패드로 이동하세요. J는 백핸드, K는 포핸드입니다. 앞으로 가면 발리 기회가 생깁니다. 스페이스바나 화면 탭은 공에 맞춰 스윙을 고릅니다. T 키로 경기를 마칠 수 있습니다.</p>')
 return
 }
 if(inside80?.type==='fitness'&&gym95.active()){gym95.help();return}
@@ -12188,7 +12306,7 @@ return
 }
 
 if(demo){intro();return}
-modal('문지캠퍼스    /    일시 정지',free?'자유 탐방':(timed?'3분 도전':'비상 통신 복구'),free?'건물 앞에서 입장을 누르거나 장소 목록에서 실내를 골라 보세요. 산책하며 날씨와 시점을 바꿀 수 있습니다. 테니스장에서 ‘같이 치기’를 누른 뒤 문지컵을 열면 단식과 복식에 참가할 수 있습니다. 복식 문지컵은 파트너 한 명만 고르면 됩니다.<p>연못 가장자리에서 낚시를 시작하거나 정자에서 ‘자리 이동’으로 원하는 자리를 고르세요. 화면을 끌면 시점을 바꿀 수 있습니다.</p>':'<b>배터리 '+count()+' / 3　·　'+(timed?'남은 시간 '+clockText(Math.max(0,Math.ceil(180-time))):'경과 시간 '+clockText(time))+'</b><p>청록색 배터리 3개를 모아 본관의 황금빛 송신기로 이동하세요. 좀비와 정령은 라켓과 페인트볼로 막을 수 있습니다.</p>자동 이동은 H 키나 화면의 버튼으로 켤 수 있습니다. 직접 움직이면 자동 이동이 해제됩니다.')
+modal('문지캠퍼스    /    일시 정지',free?'자유 탐방':(timed?'3분 도전':'비상 통신 복구'),free?'건물 앞에서 입장을 누르거나 장소 목록에서 실내를 골라 보세요. 산책하며 날씨와 시점을 바꿀 수 있습니다. 테니스장에서 ‘같이 치기’를 누른 뒤 문지컵을 열면 단식과 복식에 참가할 수 있습니다. 단식과 복식 모두 5점 선취 또는 1세트(6게임)로 진행합니다. 경기 방식을 바꿔도 각 대진표는 유지됩니다.<p>연못 가장자리에서 낚시를 시작하거나 정자에서 ‘자리 이동’으로 원하는 자리를 고르세요. 화면을 끌면 시점을 바꿀 수 있습니다.</p>':'<b>배터리 '+count()+' / 3　·　'+(timed?'남은 시간 '+clockText(Math.max(0,Math.ceil(180-time))):'경과 시간 '+clockText(time))+'</b><p>청록색 배터리 3개를 모아 본관의 황금빛 송신기로 이동하세요. 좀비와 정령은 라켓과 페인트볼로 막을 수 있습니다.</p>자동 이동은 H 키나 화면의 버튼으로 켤 수 있습니다. 직접 움직이면 자동 이동이 해제됩니다.')
 if(free&&!topView&&!practice76&&!demo)looks93.quick()
 }
 function act(){if(inside80||rally80.active)return;
