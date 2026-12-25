@@ -162,6 +162,28 @@ article{padding:17px;font-size:13px;border-radius:14px}.sheetbar{padding:10px 0;
 #mission62{display:none}
 #hud:not(.showcase) #radio{bottom:auto;top:calc(var(--top) + 54px);max-width:48%}
 #hud #radio b{white-space:nowrap}
+
+#sheet>article{min-width:0;max-width:100%}
+#library{font-variant-numeric:tabular-nums}
+#library .briefTop25{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;color:#c4dce4;gap:3px 8px;margin-bottom:9px;font-size:13px}
+#library #tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+#library #tabs button{min-width:0;white-space:nowrap;line-height:1.28;letter-spacing:-.04em;gap:5px}
+#library #tabs button b{font-size:17px}
+#library #tabs .chosen{border-color:#79ffda;box-shadow:inset 0 0 0 1px #76ffda33}
+#library #tabs button:not(.chosen) b{color:#e1eff3}
+#library #tabs button:not(.chosen) u{background:#6d93a3}
+#library small{display:block}
+#library h3{margin:14px 0 5px;font-size:15px}
+#library td,#library th{vertical-align:middle;white-space:nowrap}
+#library td:nth-child(2),#library th:nth-child(2){white-space:normal;overflow-wrap:anywhere;line-height:1.36;width:55%}
+#library td:nth-child(2) .fix25{display:block;color:#90d9c9;font-size:.89em;margin-top:3px}
+#library .fix25,#library #tabs i{pointer-events:none}
+#library #field25,#desc .summary25{border:1px solid #79ffda42;border-radius:10px;background:#061a249c;font-size:14px;color:#daecf6;padding:11px 14px;line-height:1.55}
+#library #field25 summary{cursor:pointer;color:var(--mint);font-weight:700}
+#library #field25 p{margin:7px 0 0}
+#desc .summary25{margin-top:12px}
+@media(max-width:520px){#sheet>article{padding:14px 12px}#library #tabs button{font-size:clamp(10px,2.95vw,12px);padding:8px 0}#library #tabs button b{font-size:14px}#library td,#library th{padding:6px 3px;font-size:12px}#library th{font-size:11px}#library td:first-child{min-width:23px}#library .briefTop25{font-size:12px}#library td:nth-child(2),#library th:nth-child(2){width:auto}#library h3{font-size:14px}}
+@media(max-height:480px){#library .briefTop25{font-size:12px;margin-bottom:5px}#library #tabs button{padding:6px 1px;gap:2px}#library h3,#library small{margin-top:7px}#library td,#library th{padding-block:4px}}
 #sheet,#panel{bottom:max(22px,calc(env(safe-area-inset-bottom) + 15px));padding-bottom:12px;box-shadow:0 70px #03131e}
 #sheet .sheetbar{top:-14px}
 #hud #notice{top:34%}
@@ -6690,7 +6712,7 @@ topLeaves73.visible=false;S.add(topLeaves73)
 
 ;const halo65=S.children.filter(o=>o.isSprite&&o.material.map===glowMap);buildings.push(...custom);
 const data=[['창조관',-28,43],['진리관',27,44],['식당',22.95,12.6],['대학본관',0,-35]]
-const areas=[{"key":"보상","title":"보상·처우 및 상대적 형평성","weight":31.8,"risk":"금전적 보상 부족","solution":"직무와 책임에 따른 보상","voice":"후배 교육까지 맡았는데 수당은 예전과 같아요.","measure":"직위별로 필요한 전문성과 책임을 따져 봉급과 수당을 조정합니다.","detail":"경력별로 민간 유사 직종과의 보수 격차를 분석해 봉급과 수당을 인상한다. 온라인 활동의 겸직허가 기준에 군무에 미치는 영향과 군사보안, 이해충돌 여부를 명시한다.","factors":[{"rank":2,"name":"업무 강도 대비 금전적 보상 부족","score":"4.65","mode":5,"sd":"0.489","action":"직무에 따른 봉급·수당 인상"},{"rank":3,"name":"병 봉급 상승에 따른 상대적 박탈감","score":"4.55","mode":5,"sd":"0.510","action":"계급·호봉별 보수 조정"},{"rank":5,"name":"군인연금 제도 변화에 따른 불안","score":"4.40","mode":5,"sd":"0.681","action":"연금 수급 요건과 예상액 안내"},{"rank":7,"name":"업무·책임에 상응하는 보상 및 수당체계","score":"4.35","mode":5,"sd":"0.745","action":"직위별 수당 기준 정비"}]},{"key":"업무","title":"업무·책임 및 권한 구조","weight":25.7,"risk":"책임 대비 권한 부족","solution":"불필요 행정 경감","voice":"동료 일까지 맡았는데 기한을 조정할 권한이 없어요.","measure":"지휘관이 과업별 기한과 전결 범위를 다시 정하고, 이미 제출한 자료를 활용합니다.","detail":"공석이 생기면 지휘관은 꼭 해야 할 일과 미룰 수 있는 일을 구분한다. 동료의 임무를 맡은 간부가 직접 결정할 사항과 상급부대가 지원할 사항을 정한다.","factors":[{"rank":1,"name":"책임 대비 권한 부족","score":"4.70","mode":5,"sd":"0.657","action":"임무에 따른 전결권 조정"},{"rank":4,"name":"인력 부족에 따른 업무 과중","score":"4.50","mode":5,"sd":"0.688","action":"공석 시 업무 재분배"},{"rank":5,"name":"부대관리·행정업무 과다","score":"4.40","mode":5,"sd":"0.681","action":"불필요 행정 경감"},{"rank":8,"name":"개인적 희생 및 과도한 역할 부담","score":"4.30","mode":4,"sd":"0.571","action":"담당 업무와 기한 조정"},{"rank":11,"name":"민원·병력관리 등 부수업무 부담","score":"4.20","mode":5,"sd":"0.834","action":"민원·상담 담당 부서 지원"}]},{"key":"인사","title":"인사·경력 및 직업 안정성","weight":14.1,"risk":"직업의 불안정성","solution":"전문직무 경력 인정","voice":"진급을 못 해도 교관으로 쌓은 경력을 살릴 수 있을까요?","measure":"교관의 수업 개선과 후임 교관 양성 실적을 근무평정과 다음 보직에 반영합니다.","detail":"장교와 부사관 모두 영어 기본교육과 제2외국어 과정 중 하나를 선택해 6개월간 이수하도록 제안한다. 위탁·전문교육 기회를 넓히고 수료자는 관련 직위에 보직한다.","factors":[{"rank":15,"name":"직업의 불안정성","score":"4.10","mode":5,"sd":"0.912","action":"진급·장기복무 선발 기준 안내"},{"rank":18,"name":"보직 및 근무경로의 예측 가능성","score":"4.00","mode":4,"sd":"0.725","action":"직위별 자격과 후속 보직 안내"},{"rank":20,"name":"평정·보직·진급 등 인사절차의 공정성","score":"3.95","mode":5,"sd":"0.945","action":"인사 심사 기준 공개"},{"rank":21,"name":"군 복무 경험의 경력 활용성","score":"3.90","mode":4,"sd":"0.852","action":"전문직무 경력 증명"},{"rank":23,"name":"전역 후 재취업·경력전환 지원","score":"3.85","mode":4,"sd":"0.875","action":"전직교육과 자격 취득 지원"}]},{"key":"가족","title":"가족·생활 및 복무지원","weight":10.2,"risk":"근무지 이동과 가족 별거","solution":"전속 전 주거·돌봄 지원","voice":"부임일은 정해졌는데 아이 전학과 이사가 걱정입니다.","measure":"부임일과 관사 입주 가능일, 자녀의 전학 절차와 돌봄시설 이용 시기를 함께 안내합니다.","detail":"전속 일정을 미리 알려 가족이 함께 이사할 시기를 정하도록 돕는다. 가족과 떨어져 지낼 수밖에 없는 경우에는 실제 이동시간을 고려해 근무일정을 조정한다.","factors":[{"rank":11,"name":"근무지 이동 및 가족 별거","score":"4.20","mode":5,"sd":"0.834","action":"부임 시기와 근무지역 조정"},{"rank":16,"name":"잦은 이사 및 주거환경 부담","score":"4.05","mode":5,"sd":"0.887","action":"관사 입주 일정 사전 안내"},{"rank":16,"name":"일-가정 양립","score":"4.05","mode":5,"sd":"0.887","action":"육아휴직 시 대체인력 지원"},{"rank":18,"name":"가족 지원 및 생활복지 접근성","score":"4.00","mode":5,"sd":"0.973","action":"지역 복지시설 연계"},{"rank":21,"name":"자녀 교육환경","score":"3.90","mode":4,"sd":"0.553","action":"전학·통학 지원"}]},{"key":"조직문화","title":"조직문화·리더십 및 근무방식","weight":18.2,"risk":"경직된 조직문화","solution":"불합리한 관행 개선","voice":"일과 후 자율학습에 빠지면 평정에 불리할까 걱정돼요.","measure":"직무교육은 일과 중에 하고 일과 후 자율활동 참여 여부는 근무평정에 반영하지 않습니다.","detail":"지휘관은 부대원의 의견을 듣고 무엇을 개선했는지 설명한다. 퇴근 직전 관행적으로 여는 회의와 급하지 않은 보고를 줄여 휴식과 자기계발 시간을 보장한다.","factors":[{"rank":8,"name":"간부다움·헌신·희생 요구","score":"4.30","mode":4,"sd":"0.657","action":"과도한 희생 요구 방지"},{"rank":10,"name":"경직된 조직문화 및 불합리한 지시","score":"4.25","mode":5,"sd":"0.910","action":"불합리한 관행 개선"},{"rank":11,"name":"상급자 리더십 및 의사소통","score":"4.20","mode":5,"sd":"0.894","action":"부대원 의견 수렴"},{"rank":14,"name":"휴식·재충전 및 자기계발 여건 부족","score":"4.15","mode":5,"sd":"0.813","action":"일과 후 휴식 보장"}]}]
+const areas=[{"key":"보상","title":"보상·처우 및 상대적 형평성","risk":"금전적 보상 부족","solution":"직무와 책임에 따른 보상","voice":"후배 교육까지 맡았는데 수당은 예전과 같아요.","measure":"봉급과 수당을 인상하고, 직무의 난이도와 책임에 따라 전문직위의 보수를 조정합니다.","detail":"경력 단계별로 민간 유사 직종과 보수를 비교합니다. 온라인 활동에 대한 겸직허가 기준은 군무 수행, 군사보안과 이해충돌 여부를 고려해 구체화합니다.","factors":[{"rank":2,"name":"업무 강도 대비 금전적 보상 부족","score":"4.65","mode":5,"sd":"0.489","action":"업무량에 따른 보상"},{"rank":3,"name":"병 봉급 상승에 따른 상대적 박탈감","score":"4.55","mode":5,"sd":"0.510","action":"보상 형평성 제고"},{"rank":5,"name":"군인연금 제도 변화에 따른 불안","score":"4.40","mode":5,"sd":"0.681","action":"연금 정보 제공"},{"rank":7,"name":"업무·책임에 상응하는 보상 및 수당체계","score":"4.35","mode":5,"sd":"0.745","action":"수당 지급 기준 정비"}],"label":"보상·처우","mean":"4.49"},{"key":"업무","title":"업무·책임 및 권한 구조","risk":"책임 대비 권한 부족","solution":"업무량 조정과 권한 위임","voice":"동료 일까지 맡았는데 기한을 조정할 권한이 없어요.","measure":"공석이 생기면 미룰 일을 정하고, 대리자가 직접 결정할 수 있는 업무와 지원 인력을 명확히 합니다.","detail":"이미 제출한 자료를 활용해 불필요한 행정을 줄입니다. 민원 처리와 전문 상담은 담당 부서와 분담합니다.","factors":[{"rank":1,"name":"책임 대비 권한 부족","score":"4.70","mode":5,"sd":"0.657","action":"전결권 조정"},{"rank":4,"name":"인력 부족에 따른 업무 과중","score":"4.50","mode":5,"sd":"0.688","action":"공석 시 임무 조정"},{"rank":5,"name":"부대관리·행정업무 과다","score":"4.40","mode":5,"sd":"0.681","action":"행정업무 간소화"},{"rank":8,"name":"개인적 희생 및 과도한 역할 부담","score":"4.30","mode":4,"sd":"0.571","action":"담당 업무 명시"},{"rank":11,"name":"민원·병력관리 등 부수업무 부담","score":"4.20","mode":5,"sd":"0.834","action":"전문 인력 지원"}],"label":"업무·책임","mean":"4.42"},{"key":"인사","title":"인사·경력 및 직업 안정성","risk":"직업의 불안정성","solution":"경력 인정과 교육 기회 보장","voice":"진급을 못 해도 교관으로 쌓은 경력을 살릴 수 있을까요?","measure":"후임자 양성 실적을 인사에 반영하고 교육을 마친 간부가 관련 분야에서 일하도록 합니다.","detail":"위탁·전문교육은 자격을 갖춘 희망자 모두에게 순차적으로 기회를 줍니다. 모든 장교와 부사관이 영어 기본교육과 제2외국어 과정 중 하나를 선택해 6개월간 이수하는 방안도 제안했습니다.","factors":[{"rank":15,"name":"진급 및 장기복무 선발의 불확실성","score":"4.10","mode":5,"sd":"0.912","action":"선발 정보 제공"},{"rank":18,"name":"보직 및 근무경로의 예측 가능성","score":"4.00","mode":4,"sd":"0.725","action":"경력경로 안내"},{"rank":20,"name":"평정·보직·진급 등 인사절차의 공정성","score":"3.95","mode":5,"sd":"0.945","action":"심사 기준 공개"},{"rank":21,"name":"군 복무 경험의 경력 활용성","score":"3.90","mode":4,"sd":"0.852","action":"전문 분야 경력 인정"},{"rank":23,"name":"전역 후 재취업·경력전환 지원","score":"3.85","mode":4,"sd":"0.875","action":"전직 지원"}],"label":"인사·경력","mean":"3.96"},{"key":"가족","title":"가족·생활 및 복무지원","risk":"근무지 이동과 가족 별거","solution":"가족 동거와 생활 지원","voice":"부임일은 정해졌는데 아이 전학과 이사가 걱정입니다.","measure":"보직과 부임 시기를 미리 알리고 관사 입주 가능일과 자녀 전학 절차를 함께 안내합니다.","detail":"가족과 떨어져 살 때는 이동시간을 고려해 근무일정을 조정합니다. 휴가와 육아휴직으로 생기는 업무 공백은 부대가 분담합니다.","factors":[{"rank":11,"name":"근무지 이동 및 가족 별거","score":"4.20","mode":5,"sd":"0.834","action":"가족 동거 지원"},{"rank":16,"name":"잦은 이사 및 주거환경 부담","score":"4.05","mode":5,"sd":"0.887","action":"주거·이사 지원"},{"rank":16,"name":"일-가정 양립","score":"4.05","mode":5,"sd":"0.887","action":"육아 지원 보장"},{"rank":18,"name":"가족 지원 및 생활복지 접근성","score":"4.00","mode":5,"sd":"0.973","action":"지역 복지서비스 안내"},{"rank":21,"name":"자녀 교육환경","score":"3.90","mode":4,"sd":"0.553","action":"교육 정보 제공"}],"label":"가족·생활","mean":"4.04"},{"key":"조직문화","title":"조직문화·리더십 및 근무방식","risk":"경직된 조직문화","solution":"불합리한 관행 개선","voice":"일과 후 자율학습에 빠지면 평정에 불리할까 걱정돼요.","measure":"급하지 않은 퇴근 직전 회의를 줄이고, 일과 중 직무교육과 일과 후 휴식을 보장합니다.","detail":"지휘관은 건의사항의 처리 결과와 이유를 부대원에게 알립니다. 일과 후 자율활동에 참여하지 않았다는 이유로 불이익을 주지 않습니다.","factors":[{"rank":8,"name":"간부다움·헌신·희생 요구","score":"4.30","mode":4,"sd":"0.657","action":"희생 강요 방지"},{"rank":10,"name":"경직된 조직문화 및 불합리한 지시","score":"4.25","mode":5,"sd":"0.910","action":"의견 제시 기회 보장"},{"rank":11,"name":"상급자 리더십 및 의사소통","score":"4.20","mode":5,"sd":"0.894","action":"의견 수렴 및 결과 통보"},{"rank":14,"name":"휴식·재충전 및 자기계발 여건 부족","score":"4.15","mode":5,"sd":"0.813","action":"휴식과 자율성 보장"}],"label":"조직문화","mean":"4.23"}]
 let points=data.map(([name,x,z],i)=>{let g=new T.Group;S.add(g);g.position.set(x,0,z);let col=i==3?'!#ffbb53':'!#59ffde'
 box(0,.38,0,1.15,.71,.78,'#15262e',g);box(0,.77,0,1.2,.09,.8,'#859698',g)
 for(let s of [-1,1]){box(.44*s,.38,0,.074,.74,.81,'#465055',g);box(.44*s,.56,.411,.08,.1,.03,col,g)}
@@ -12689,15 +12711,16 @@ const campusFX=makeCampusFX();
 
 ;
 let timed=false,guided=false,routeTarget=-1,waypoints=[],choicesTaken=[],routeAt=0,stuckFor=0,storiesSeen=0,shownAt=0,guarded=false
-const titleIds=[0,1,4,2,3]
+const titleIds=[0,1,4,3,2]
 const stations=[
 {area:0,voice:'후배 교육을 맡아 책임은 커졌습니다. 이 일을 계속하면 보수나 다음 보직에 반영될까요?',picks:[0,2]},
-{area:1,voice:'공석이 생겨 두 사람 몫의 일을 합니다. 매번 같은 자료를 다시 만들고, 퇴근 직전에도 회의가 잡혀요.',picks:[1,4]},
-{area:3,voice:'전속을 앞두고 아이 전학도 준비해야 합니다. 가족과 지낼 시간은 어떻게 마련할 수 있을까요?',picks:[3,5]}
+{area:1,voice:'동료 일까지 맡았는데, 제가 결정할 수 있는 건 그대로예요. 퇴근 직전 회의 때문에 쉴 시간도 부족합니다.',picks:[1,4]},
+{area:3,voice:'곧 부대를 옮기는데 관사 입주일이 안 정해졌어요. 당분간 금요일마다 먼 길을 오가야 할 것 같아요.',picks:[3,5]}
 ]
-const extraPolicy={solution:'근무일정 조정',measure:'가족과 떨어져 지내는 간부의 이동시간과 부대 임무를 고려해 출퇴근 시간을 조정합니다.'}
+const extraPolicy={solution:'주말 이동 부담 완화',measure:'임무에 지장이 없는 범위에서 금요일 정례회의와 보고 시각을 앞당기고 불필요한 대기를 줄입니다.'}
 const bonuses=['최대 체력 30 증가','이동 속도 20% 증가','자동 회복 · 초당 1','피해 40% 감소','유인 알람 대기 6초 단축','8초간 피해 면제']
 const policyOf=i=>areas[i]||extraPolicy
+const finding25='영역별 평균은 보상·처우가 4.49점으로 가장 높았습니다. 세부 요인 1위는 책임 대비 권한 부족(4.70점), 2위는 업무 강도 대비 금전적 보상 부족(4.65점)입니다.'
 const hasPerk=i=>choicesTaken.some(a=>a.pick===i)
 const clockText=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0')
 let practice76=false,inCourt76=false
@@ -12731,15 +12754,26 @@ if(!kind)showArea(0)
 $('sheet').scrollTop=0
 }
 function showArea(i){
-const a=areas[i]
-$('library').innerHTML='<p>전군에서 임관 5년 차 이상 간부의 전역 인원은 2022년 7,639명에서 2023년 9,481명으로 24.1% 늘었습니다. 군 전문가 20명이 평가한 이탈 요인과 개선안을 영역별로 살펴보세요.</p>'+
-'<div id="tabs">'+titleIds.map(j=>'<button data-key="'+j+'" class="'+(j===i?'chosen':'')+'" aria-pressed="'+(j===i)+'">'+areas[j].key+'<b>'+areas[j].weight+'%</b><i><u style="width:'+areas[j].weight/31.8*100+'%"></u></i></button>').join('')+'</div>'+
-'<small>2차 델파이 조사에서 각 정책 영역에 부여한 상대적 가중치입니다.</small><h3>'+a.title+'</h3>'+
-'<table><thead><tr><th>순위</th><th>이탈 요인</th><th>평균</th><th>최빈값</th><th>표준편차</th></tr></thead><tbody>'+
-a.factors.map(v=>'<tr><td>'+v.rank+'</td><td>'+v.name+'</td><td>'+v.score+'</td><td>'+v.mode+'</td><td>'+v.sd+'</td></tr>').join('')+
-'</tbody></table><small>전체 23개 요인의 중요도 순위와 5점 척도 평가 결과</small><h3>'+a.solution+'</h3><p>'+a.measure+' '+a.detail.replace(/한다\./g,'합니다.').replace('정한다.', '정합니다.').replace('듣고 무엇을 개선했는지 설명한다.', '듣고 무엇을 개선했는지 설명합니다.').replace('돕는다.', '돕습니다.')+'</p>'+
-'<small>김민철 외(2026), 「미래 전장환경에 대비한 육군 중견간부 복무지속성 향상을 위한 정책적 방향 고찰」 표 25·26 및 연구 요약서 1·4·5쪽. 무전과 일부 요인명은 게임에 맞게 다듬었습니다. 게임 효과는 실제 정책 효과와 무관합니다.</small>'
-$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>showArea(+b.dataset.key))
+const a=areas[i], library=$('library')
+function details25(j){
+const v=areas[j]
+return '<button type="button" data-key="'+j+'" aria-label="'+v.label+' '+v.mean+'점" class="'+(j===i?'chosen':'')+'" aria-pressed="'+(j===i)+'"><span>'+v.label+'</span><b>'+v.mean+'</b><i aria-hidden="true"><u style="width:'+(Number(v.mean)*20).toFixed(1)+'%"></u></i></button>'
+}
+library.innerHTML='<div class="briefTop25"><span>군 전문가 20명 · 2차 델파이 조사</span><strong>중요도 평균 / 5점</strong></div>'+
+'<div id="tabs" role="group" aria-label="정책 영역별 중요도 평균">'+titleIds.map(details25).join('')+'</div>'+
+'<small>각 영역에 속한 세부 요인의 평균입니다. 영역을 눌러 23개 요인의 전체 순위와 개선 과제를 확인하세요.</small>'+
+'<h3>'+a.title+'</h3>'+
+'<table aria-label="'+a.title+' 세부 요인별 중요도"><thead><tr><th>순위</th><th>이탈 요인 · 개선 과제</th><th>평균</th><th>최빈값</th><th>표준편차</th></tr></thead><tbody>'+
+a.factors.map(v=>'<tr><td>'+v.rank+'</td><td>'+v.name+'<span class="fix25">↳ '+v.action+'</span></td><td>'+v.score+'</td><td>'+v.mode+'</td><td>'+v.sd+'</td></tr>').join('')+
+'</tbody></table><h3>정책 제안 · '+a.solution+'</h3><p>'+a.measure+' '+a.detail+'</p>'+
+'<details id="field25"><summary>현장 설문 · 간부 113명의 목소리</summary><p>인원 감소와 업무 과중을 지적한 응답자는 105명(92.9%), 처우 개선 요구를 군인정신 부족으로 볼까 우려한 응답자는 92명(81.4%)이었습니다. 전문가 평가와 별도로 진행한 온라인 설문이며 복수 응답을 포함합니다.</p></details>'+
+'<small>전군에서 임관 5년 차 이상 간부의 전역 인원은 2022년 7,639명에서 2023년 9,481명으로 늘었습니다.</small>'+
+'<small>김민철 외(2026), 육군 중견간부 복무지속성 연구 〈표 9-2〉·〈표 24~26〉 및 제8장. 무전은 재구성한 사례이며 게임 보너스는 실제 정책 효과를 뜻하지 않습니다.</small>'
+$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+const focus=document.activeElement===b, j=+b.dataset.key
+showArea(j)
+if(focus)$('tabs').querySelector('[aria-pressed="true"]').focus({preventScroll:true})
+})
 }
 function closeSheet(){$('sheet').hidden=true}
 $('closeSheet').onclick=closeSheet;$('brief').onclick=$('ref').onclick=()=>sheet(0)
@@ -12813,7 +12847,7 @@ if(!g.visible||g.position.distanceTo(p)>4.7)continue
 clip(i===3?'beacon':'pickup',.58);campusFX.collect(i)
 if(i===3){
 const rows=choicesTaken.map(({i,pick})=>'<div class="decision"><span>'+data[i][0]+'</span><b>'+policyOf(pick).solution+'</b><p>'+policyOf(pick).measure+'</p></div>').join('')
-modal('본관 송신 완료　·　'+clockText(time)+'　·　몬스터 저지 '+kills+'회','중견간부의 복무지속성이 향상되었습니다',rows+'<small>연구에서 가중치가 가장 높은 정책 영역은 보상·처우 및 상대적 형평성(31.8%)입니다. 23개 이탈 요인 중 중요도가 가장 높은 항목은 책임 대비 권한 부족(4.70점)입니다.</small>',true);return
+modal('본관 송신 완료　·　'+clockText(time)+'　·　몬스터 저지 '+kills+'회','중견간부의 복무지속성이 향상되었습니다',rows+'<div class="summary25"><b>군 전문가 20명 · 중요도 5점 척도</b><br>'+finding25+'</div>',true);return
 }
 g.visible=false;routeTarget=-1;waypoints=[];points[3].visible=count()===3
 let s=stations[i],a=areas[s.area]
@@ -12883,9 +12917,9 @@ $('notice').textContent=!demo&&dist<4.7?(target===3?'송신':'배터리 줍기')
 $('use').textContent=target===3?'송신':'줍기';$('use').classList.toggle('near',dist<4.7)
 }
 function showDemo(){
-if(time>=30){modal('30초 시연 종료','문지캠퍼스 통신 복구','실제 임무에서는 세 곳의 현장 무전을 듣고, 중견간부의 복무지속성을 높일 개선안을 직접 선정합니다. 연구 브리핑에서 이탈 요인 23개를 확인할 수 있습니다.',true);return}
+if(time>=30){modal('30초 시연 종료','문지캠퍼스 통신 복구',''+finding25+'<p>연구 브리핑에서 23개 요인을 살펴보거나 임무에 참가해 세 곳의 개선안을 직접 선택해 보세요.</p>',true);return}
 const i=Math.min(4,Math.floor(time/6))
-if(i>=storiesSeen){storiesSeen=i+1;const a=areas[titleIds[i]];radio(a.title+'　'+a.weight+'%<br>'+a.voice+'　→　'+a.solution,5.9)}
+if(i>=storiesSeen){storiesSeen=i+1;const a=areas[titleIds[i]];radio(a.label+'　중요도 '+a.mean+' / 5점<br>'+a.voice+'　→　'+a.solution,5.9)}
 demoFlight76();yaw=.28*Math.sin(time*.55);pitch=.045*Math.sin(time*.63);lit=true
 held=foes.some(e=>{let q=e.g.position;return p.z>q.z&&Math.abs(q.x-p.x+Math.tan(yaw)*(p.z-q.z))<1.1})
 }
@@ -15317,7 +15351,7 @@ bench(-2.289,-7.576,1.551,.761,walnut,1.035)
 for(let s of ss){
 const q=s<0?0:1,x=s*5.664
 plant(s*11.755,-8.554,1.716)
-announce(s*7.508,-9.874,4.369,q?'2분임  ·  교육훈련':'1분임  ·  업무 개선',q?'장비 전환과 교육 기회':'불필요행정 경감')
+announce(s*7.508,-9.874,4.369,q?'2분임  ·  교육훈련':'1분임  ·  업무 개선',q?'장비 전환과 교육 기회':'불필요 행정 경감')
 for(let j=0;j<2;j++){
 const z=-4.378+j*5.852
 bench(x,z,5.959,1.416,oak)
