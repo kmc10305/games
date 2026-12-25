@@ -194,6 +194,54 @@ h2{margin:6px 32px 15px 0;font-size:clamp(20px,2.6vw,32px);letter-spacing:-.055e
  #dialog[data-kind=result] p{font-size:13px;margin:6px 0}
  #dialog[data-kind=result] h2{font-size:19px;margin:6px 23px 8px 0}
 }
+
+/* 영역 평균은 높은 순으로 안내하되 비행 구역 순서는 유지한다. */
+#dialog[data-kind=brief]{padding:clamp(15px,2vw,24px);scrollbar-width:thin;scrollbar-color:#426c8a #071b2e}
+#dialog[data-kind=brief] h2{margin:4px 38px 7px 0;font-size:23px}
+#dialog[data-kind=brief] p{font-size:14px;line-height:1.55;margin:7px 0;word-break:keep-all;overflow-wrap:anywhere}
+#dialog[data-kind=brief] p.fine{font-size:12px;color:#b3c9da;margin:6px 0 0}
+#dialog[data-kind=brief] .briefKey{display:flex;align-items:center;justify-content:space-between;gap:5px;color:#b9d6e7;font-size:12px;margin:12px 0 5px;line-height:1.45}
+#dialog[data-kind=brief] .briefKey span{white-space:nowrap;color:#a7c7de}
+#dialog[data-kind=brief] .researchnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+#dialog[data-kind=brief] .researchnav button{display:flex;flex-direction:column;gap:3px;min-width:0;padding:7px 4px 8px;line-height:1.25;color:#e3eff8;font-size:13px;letter-spacing:-.05em;touch-action:pan-y;transition:none}
+#dialog[data-kind=brief] .researchnav button strong{font:700 20px/1.1 Arial;letter-spacing:0;font-variant-numeric:tabular-nums}
+#dialog[data-kind=brief] .researchnav i{display:block;width:85%;height:4px;border-radius:2px;overflow:hidden;background:#7ea7be44;margin-top:2px}
+#dialog[data-kind=brief] .researchnav em{display:block;height:100%;background:var(--a)}
+#dialog[data-kind=brief] .researchnav button[aria-pressed=true]{background:#ffcf7e;color:#0b2035;border-color:#ffe094}
+#dialog[data-kind=brief] .researchnav [aria-pressed=true] i{background:#0002}
+#dialog[data-kind=brief] .researchnav [aria-pressed=true] em{background:#102c41}
+#dialog[data-kind=brief] .researchnav .short{display:none}
+#dialog[data-kind=brief] .briefLeads{font-size:13px;color:#bed7e8;line-height:1.55;margin:9px 0 13px}
+.briefLeads b{color:#fff}
+#dialog[data-kind=brief] #briefArea h3{margin:0;font-size:16px;line-height:1.45;word-break:keep-all}
+#briefArea .badge{font-size:12px;display:inline-block;border:1px solid #ffcf7e77;padding:2px 6px;border-radius:4px;margin-right:5px;vertical-align:middle}
+#briefArea .briefPolicy{background:#06375270;padding:9px 12px;border-left:2px solid var(--a)}
+#briefArea .briefPolicy b{color:var(--a);margin-right:5px}
+#briefArea .factor{padding:7px 0;line-height:1.35;word-break:keep-all;gap:7px}
+#briefArea .factor b{font-size:12px;width:52px}
+#briefArea .factor small{margin-top:2px;font-size:12px}
+#briefArea .factor strong{font:700 15px Arial;white-space:nowrap}
+.fieldBrief{border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);margin:7px 0 10px}
+.fieldBrief summary{font-size:14px;color:#c6edff;cursor:pointer;padding:11px 1px;font-weight:700}
+#dialog[data-kind=brief] .fieldBrief p{font-size:13px;margin:0 0 10px}
+@media(max-width:480px){
+ #dialog[data-kind=brief] .researchnav button{font-size:12px}
+ #dialog[data-kind=brief] .researchnav button span:first-child{display:none}
+ #dialog[data-kind=brief] .researchnav button .short{display:block}
+ #dialog[data-kind=brief] .researchnav button strong{font-size:17px}
+ #dialog[data-kind=brief] .researchnav{gap:3px}
+ #dialog[data-kind=brief] #briefArea h3{font-size:15px}
+ #dialog[data-kind=brief] p{font-size:13px}
+ #briefArea .factor b{width:35px;white-space:normal;font-size:12px}
+ #briefArea .factor strong{font-size:14px}
+}
+@media(max-height:470px){
+ #dialog[data-kind=brief] .over{display:none}
+ #dialog[data-kind=brief] h2{font-size:19px;margin-top:0}
+ #dialog[data-kind=brief] p{font-size:13px}
+}
+
+
 </style></head>
 <body>
 <svg style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -297,7 +345,13 @@ const CRAFT=[
  {id:'apache',name:'AH-64 아파치',call:'APACHE',type:'heli',color:'#b7c68b',trait:'이중 미사일 · 강한 내구성',fire:.61,salvo:2,damage:19,move:2.45,armor:.8,shield:24,roll:8},
  {id:'cobra',name:'AH-1 코브라',call:'COBRA',type:'heli',color:'#d4b591',trait:'날렵한 기동 · 연속 공격',fire:.37,salvo:1,damage:23,move:3.15,armor:.93,shield:22,roll:6.5}
 ];
-const PHASES=[{"key":"보상","title":"보상·처우 및 상대적 형평성","weight":31.8,"enemy":"금전적 보상 부족","policy":"직무와 책임에 따른 보상","line":"맡은 일과 책임에 맞게 봉급과 수당을 조정하자.","detail":"봉급·수당을 인상하고 전문성과 책임을 반영한다. 보안과 군무 등 허가 요건에 맞는 온라인 활동의 겸직허가 기준을 명확히 한다.","factors":[{"rank":2,"name":"업무 강도 대비 금전적 보상 부족","score":"4.65","mode":5,"sd":"0.489","action":"업무량에 따른 보상"},{"rank":3,"name":"병 봉급 상승에 따른 상대적 박탈감","score":"4.55","mode":5,"sd":"0.510","action":"보상 형평성 제고"},{"rank":5,"name":"군인연금 제도 변화에 따른 불안","score":"4.40","mode":5,"sd":"0.681","action":"연금 정보 제공"},{"rank":7,"name":"업무·책임에 상응하는 보상 및 수당체계","score":"4.35","mode":5,"sd":"0.745","action":"수당 지급 기준 정비"}]},{"key":"업무","title":"업무·책임 및 권한 구조","weight":25.7,"enemy":"책임 대비 권한 부족","policy":"불필요 행정 경감과 권한 위임","line":"불필요한 행정업무를 줄이고 맡은 일에 맞게 권한을 위임하자.","detail":"공석이 생기면 담당 업무와 처리 기한을 조정하고 전결 범위를 정한다. 불필요한 행정업무를 줄여 일과 중에 직무교육을 받을 시간을 확보한다.","factors":[{"rank":1,"name":"책임 대비 권한 부족","score":"4.70","mode":5,"sd":"0.657","action":"전결권 조정"},{"rank":4,"name":"인력 부족에 따른 업무 과중","score":"4.50","mode":5,"sd":"0.688","action":"공석 시 임무 조정"},{"rank":5,"name":"부대관리·행정업무 과다","score":"4.40","mode":5,"sd":"0.681","action":"불필요 행정 경감"},{"rank":8,"name":"개인적 희생 및 과도한 역할 부담","score":"4.30","mode":4,"sd":"0.571","action":"담당 업무 명시"},{"rank":11,"name":"민원·병력관리 등 부수업무 부담","score":"4.20","mode":5,"sd":"0.834","action":"전문 인력 지원"}]},{"key":"인사","title":"인사·경력 및 직업 안정성","weight":14.1,"enemy":"직업의 불안정성","policy":"공정한 인사와 전문성 활용","line":"교육을 마친 간부가 전공을 살릴 수 있도록 보직하자.","detail":"진급 및 장기복무 선발 기준을 미리 알리고 위탁교육과 전문교육 기회를 넓힌다. 모든 장교와 부사관이 영어 기본교육과 제2외국어 과정 중 하나를 선택해 6개월간 이수하도록 한다.","factors":[{"rank":15,"name":"직업의 불안정성","score":"4.10","mode":5,"sd":"0.912","action":"진급 및 장기복무 선발 기준 사전 안내"},{"rank":18,"name":"보직 및 근무경로의 예측 가능성","score":"4.00","mode":4,"sd":"0.725","action":"경력경로 안내"},{"rank":20,"name":"평정·보직·진급 등 인사절차의 공정성","score":"3.95","mode":5,"sd":"0.945","action":"심사 기준 공개"},{"rank":21,"name":"군 복무 경험의 경력 활용성","score":"3.90","mode":4,"sd":"0.852","action":"전문 분야 경력 인정"},{"rank":23,"name":"전역 후 재취업·경력전환 지원","score":"3.85","mode":4,"sd":"0.875","action":"전직 지원"}]},{"key":"가족","title":"가족·생활 및 복무지원","weight":10.2,"enemy":"근무지 이동과 가족 별거","policy":"가족 동거와 생활 지원","line":"전속 일정부터 알려라. 관사와 자녀 전학도 함께 챙긴다.","detail":"부임일과 관사 입주 가능일, 전학·돌봄 정보를 사전에 안내한다. 가족 별거가 불가피하면 이동시간을 고려해 근무일정을 조정한다.","factors":[{"rank":11,"name":"근무지 이동 및 가족 별거","score":"4.20","mode":5,"sd":"0.834","action":"가족 동거 지원"},{"rank":16,"name":"잦은 이사 및 주거환경 부담","score":"4.05","mode":5,"sd":"0.887","action":"주거·이사 지원"},{"rank":16,"name":"일-가정 양립","score":"4.05","mode":5,"sd":"0.887","action":"육아 지원 보장"},{"rank":18,"name":"가족 지원 및 생활복지 접근성","score":"4.00","mode":5,"sd":"0.973","action":"지역 복지서비스 안내"},{"rank":21,"name":"자녀 교육환경","score":"3.90","mode":4,"sd":"0.553","action":"교육 정보 제공"}]},{"key":"조직문화","title":"조직문화·리더십 및 근무방식","weight":18.2,"enemy":"경직된 조직문화","policy":"불합리한 관행 개선과 휴식 보장","line":"불합리한 관행을 개선하고 일과 후에는 휴식을 보장하자.","detail":"부대원의 의견을 들어 불합리한 관행을 개선한다. 일과 후 자율학습이나 단체 활동에 참여했는지는 근무평정에 반영하지 않는다.","factors":[{"rank":8,"name":"간부다움·헌신·희생 요구","score":"4.30","mode":4,"sd":"0.657","action":"희생 강요 방지"},{"rank":10,"name":"경직된 조직문화 및 불합리한 지시","score":"4.25","mode":5,"sd":"0.910","action":"불합리한 관행 개선"},{"rank":11,"name":"상급자 리더십 및 의사소통","score":"4.20","mode":5,"sd":"0.894","action":"부대원 의견 수렴"},{"rank":14,"name":"휴식·재충전 및 자기계발 여건 부족","score":"4.15","mode":5,"sd":"0.813","action":"휴식과 자율성 보장"}]}];const options=[
+const PHASES=[
+{"key":"보상","title":"보상·처우 및 상대적 형평성","enemy":"금전적 보상 부족","policy":"직무와 책임에 따른 보상","line":"맡은 일과 책임에 맞게 봉급과 수당을 조정하자.","detail":"봉급과 수당을 올리고 전문직위의 난이도와 책임을 보상에 반영합니다. 일과 후 온라인 활동은 관련 법령과 군무 수행, 보안, 이해충돌 방지 요건을 고려해 겸직허가 기준을 구체화합니다.","factors":[{"rank":2,"name":"업무 강도 대비 금전적 보상 부족","score":"4.65","mode":5,"sd":"0.489","action":"업무량에 따른 보상"},{"rank":3,"name":"병 봉급 상승에 따른 상대적 박탈감","score":"4.55","mode":5,"sd":"0.510","action":"보상 형평성 제고"},{"rank":5,"name":"군인연금 제도 변화에 따른 불안","score":"4.40","mode":5,"sd":"0.681","action":"연금 정보 제공"},{"rank":7,"name":"업무·책임에 상응하는 보상 및 수당체계","score":"4.35","mode":5,"sd":"0.745","action":"수당 지급 기준 정비"}],"area":"보상·처우","mean":"4.49","areaRank":1},
+{"key":"업무","title":"업무·책임 및 권한 구조","enemy":"책임 대비 권한 부족","policy":"불필요 행정 경감과 권한 위임","line":"불필요한 행정업무를 줄이고 맡은 일에 맞게 권한을 위임하자.","detail":"공석이 생기면 남은 간부에게 모든 일을 더 맡기기보다 임무의 우선순위와 처리 기한을 조정합니다. 직무대리자가 직접 결정할 수 있는 범위도 정합니다.","factors":[{"rank":1,"name":"책임 대비 권한 부족","score":"4.70","mode":5,"sd":"0.657","action":"전결권 조정"},{"rank":4,"name":"인력 부족에 따른 업무 과중","score":"4.50","mode":5,"sd":"0.688","action":"공석 시 임무 조정"},{"rank":5,"name":"부대관리·행정업무 과다","score":"4.40","mode":5,"sd":"0.681","action":"행정업무 간소화"},{"rank":8,"name":"개인적 희생 및 과도한 역할 부담","score":"4.30","mode":4,"sd":"0.571","action":"담당 업무 명시"},{"rank":11,"name":"민원·병력관리 등 부수업무 부담","score":"4.20","mode":5,"sd":"0.834","action":"전문 인력 지원"}],"area":"업무·책임","mean":"4.42","areaRank":2},
+{"key":"인사","title":"인사·경력 및 직업 안정성","enemy":"직업의 불안정성","policy":"공정한 인사와 전문성 활용","line":"교육을 마친 간부가 전공을 살릴 수 있도록 보직하자.","detail":"자격을 갖춘 희망자 모두에게 위탁·전문교육 기회를 주고 교육과 보직을 연계합니다. 모든 장교와 부사관을 위한 6개월 필수과정을 마련하고, 영어 기본교육과 제2외국어 과정 중 하나를 선택하게 합니다.","factors":[{"rank":15,"name":"진급 및 장기복무 선발의 불확실성","score":"4.10","mode":5,"sd":"0.912","action":"선발 정보 제공"},{"rank":18,"name":"보직 및 근무경로의 예측 가능성","score":"4.00","mode":4,"sd":"0.725","action":"경력경로 안내"},{"rank":20,"name":"평정·보직·진급 등 인사절차의 공정성","score":"3.95","mode":5,"sd":"0.945","action":"심사 기준 공개"},{"rank":21,"name":"군 복무 경험의 경력 활용성","score":"3.90","mode":4,"sd":"0.852","action":"전문 분야 경력 인정"},{"rank":23,"name":"전역 후 재취업·경력전환 지원","score":"3.85","mode":4,"sd":"0.875","action":"전직 지원"}],"area":"인사·경력","mean":"3.96","areaRank":5},
+{"key":"가족","title":"가족·생활 및 복무지원","enemy":"근무지 이동과 가족 별거","policy":"가족 동거와 생활 지원","line":"전속 일정부터 알려라. 관사와 자녀 전학도 함께 챙긴다.","detail":"전속 전에 부임일과 관사 입주일, 자녀의 통학·돌봄 여건을 함께 확인합니다. 가족과 떨어져 지내는 간부의 이동시간을 고려해 일정을 조정하고, 휴가·휴직 때 업무 공백은 부대가 조정합니다.","factors":[{"rank":11,"name":"근무지 이동 및 가족 별거","score":"4.20","mode":5,"sd":"0.834","action":"가족 동거 지원"},{"rank":16,"name":"잦은 이사 및 주거환경 부담","score":"4.05","mode":5,"sd":"0.887","action":"주거·이사 지원"},{"rank":16,"name":"일-가정 양립","score":"4.05","mode":5,"sd":"0.887","action":"육아 지원 보장"},{"rank":18,"name":"가족 지원 및 생활복지 접근성","score":"4.00","mode":5,"sd":"0.973","action":"지역 복지서비스 안내"},{"rank":21,"name":"자녀 교육환경","score":"3.90","mode":4,"sd":"0.553","action":"교육 정보 제공"}],"area":"가족·생활","mean":"4.04","areaRank":4},
+{"key":"조직문화","title":"조직문화·리더십 및 근무방식","enemy":"경직된 조직문화","policy":"불합리한 관행 개선과 휴식 보장","line":"불합리한 관행을 개선하고 일과 후에는 휴식을 보장하자.","detail":"건의사항의 처리 결과와 사유를 알려주고 불합리한 관행을 개선합니다. 일과 중 직무교육 시간을 확보하고 일과 후 휴식을 보장합니다. 자율학습 참여 여부는 근무평정에 반영하지 않습니다.","factors":[{"rank":8,"name":"간부다움·헌신·희생 요구","score":"4.30","mode":4,"sd":"0.657","action":"희생 강요 방지"},{"rank":10,"name":"경직된 조직문화 및 불합리한 지시","score":"4.25","mode":5,"sd":"0.910","action":"의견 제시 기회 보장"},{"rank":11,"name":"상급자 리더십 및 의사소통","score":"4.20","mode":5,"sd":"0.894","action":"의견 수렴 및 결과 통보"},{"rank":14,"name":"휴식·재충전 및 자기계발 여건 부족","score":"4.15","mode":5,"sd":"0.813","action":"휴식과 자율성 보장"}],"area":"조직문화","mean":"4.23","areaRank":3}
+];const options=[
  [['직무별 수당 개선','연속 공격'],['봉급 인상','보호막 증강']],
  [['전결권 조정','회피 대기 단축'],['불필요 행정 경감','지원 대기 단축']],
  [['6개월 외국어교육','공격력 향상'],['전문직위 보직','보호막 재생']],
@@ -305,11 +359,11 @@ const PHASES=[{"key":"보상","title":"보상·처우 및 상대적 형평성","
  [['불합리한 관행 개선','지원 즉시 충전'],['일과 후 휴식 보장','기체 회복']]
 ];
 const radio=[
- ['같은 계급이라도 직무의 난이도와 책임이 다릅니다.','전문성과 책임을 반영해 봉급과 수당을 개선합니다.','군무와 보안에 지장이 없는 온라인 활동의 겸직허가 기준을 구체화합니다.'],
- ['공석이 생기면 남은 간부의 업무량도 조정해야 합니다.','책임이 늘어난 만큼 결정 권한도 위임합니다.','불필요한 행정업무를 줄여 일과 중 직무교육 시간을 확보합니다.'],
- ['직업의 불안정성은 간부들이 전역을 고민하는 이유 중 하나입니다.','모든 간부가 영어 또는 제2외국어를 선택해 6개월간 교육받도록 합니다.','교육을 마친 간부가 전문성을 살릴 수 있도록 관련 직위에 보직합니다.'],
+ ['다섯 영역 가운데 보상·처우의 평균 중요도가 가장 높았습니다.','같은 계급이라도 직무의 난이도와 책임은 다릅니다.','봉급과 수당을 올리고 전문직위의 책임을 보상에 반영하자는 제안입니다.'],
+ ['23개 세부 요인 중 1위는 책임에 비해 권한이 부족하다는 점입니다.','공석이 생기면 임무의 우선순위를 다시 정하고 권한도 위임합니다.','불필요한 행정업무를 줄여 일과 중 직무교육 시간을 확보합니다.'],
+ ['직업의 불안정성은 간부들이 전역을 고민하는 이유 중 하나입니다.','영어 기본교육과 제2외국어 중 하나를 택하는 6개월 필수과정을 제안합니다.','교육을 마친 간부가 전문성을 살릴 수 있도록 관련 직위에 보직합니다.'],
  ['전속이 잦아지면 가족과 떨어져 지내는 기간도 늘어납니다.','부임일과 관사 입주일, 자녀 전학 일정을 함께 안내합니다.','별거가 불가피하면 이동시간을 고려해 근무일정을 조정합니다.'],
- ['일과 후 단체 활동에 억지로 참여해야 한다면 제대로 쉴 수 없습니다.','부대원의 의견을 듣고 불합리한 관행을 개선합니다.','일과 후 자율활동 참여 여부는 근무평정에 반영하지 않습니다.']
+ ['일과 후 단체 활동에 억지로 참여해야 한다면 제대로 쉴 수 없습니다.','부대원의 의견을 듣고 불합리한 관행을 개선합니다.','일과 후 자율학습 참여 여부는 근무평정에 반영하지 않는 방안입니다.']
 ];
 // The three-minute presentation and the five-minute endless cycle use the same five areas.
 const storyClock={duration:180,span:36,boss:156,choiceStart:11,choiceEnd:20,elite:27,bossHP:1575};
@@ -2647,7 +2701,7 @@ function events(){
  sound.effect(a.type);
  if(a.type==='explode'||a.type==='spark')G.burst(a,s);
  if(a.type==='radio')say('관제',a.text,4.45);
- if(a.type==='phase')award(PHASES[a.phase].key+'  /  가중치 '+PHASES[a.phase].weight+'%',2.6);
+ if(a.type==='phase'){const area=PHASES[a.phase];award(area.area+' · 중요도 '+area.mean+'/5',2.8)}
  if(a.type==='boss')say('요새',a.text,4.4);
  if(a.type==='bossClear'){say('편대장','경직된 조직문화를 돌파했습니다. 편대에 합류합니다.',2.7);if(G.mode===0)G.mode=1;view()}
  if(a.type==='recap'){let i=a.n;say(PHASES[i].key,PHASES[i].policy,2.95)}
@@ -2697,18 +2751,35 @@ function finish(){
 }
 function pause(why=''){
  if(!eng||eng.s.status!=='playing')return;paused=true;reset();store();activate(false);
- const s=eng.s;dialog('pause','일시정지','<p>'+eng.craft.name+'  ·  '+clock(s.time-(s.practice?(TG.timing(s).boss-.02):0))+'  ·  '+s.score.toLocaleString()+'점</p><p>'+PHASES[Math.max(0,s.phase)].detail+'</p><p class="fine">'+(why||'')+(s.practice?'보스 연습은 저장된 작전에 영향을 주지 않습니다.':storage?' 현재 비행을 이 브라우저에 저장했습니다.':' 저장 공간을 사용할 수 없어 현재 창에서만 이어할 수 있습니다.')+'</p>',[['계속 비행',resume,1],['조작·설정',guide],['연구 브리핑',()=>brief(Math.max(0,s.phase))],['기체 선택',home]],'PAUSED')
+ const s=eng.s;dialog('pause','일시정지','<p>'+eng.craft.name+'  ·  '+clock(s.time-(s.practice?(TG.timing(s).boss-.02):0))+'  ·  '+s.score.toLocaleString()+'점</p><p><b class="badge">정책 제안</b>　'+PHASES[Math.max(0,s.phase)].detail+'</p><p class="fine">'+(why||'')+(s.practice?'보스 연습은 저장된 작전에 영향을 주지 않습니다.':storage?' 현재 비행을 이 브라우저에 저장했습니다.':' 저장 공간을 사용할 수 없어 현재 창에서만 이어할 수 있습니다.')+'</p>',[['계속 비행',resume,1],['조작·설정',guide],['연구 브리핑',()=>brief(Math.max(0,s.phase))],['기체 선택',home]],'PAUSED')
 }
 function resume(){closeRaw();activate(true);paused=false;last=performance.now();arm()}
 function brief(i=0){
- const q=PHASES[i];
- let v='<p>중견간부가 계속 복무하려면 어떤 여건이 필요할까요? 이 연구는 주로 임관 5년 차 이상인 육군 장교·부사관을 대상으로, 초급간부와 병사에 더해 중견간부의 이탈과 복지 문제를 인사정책에 반영할 방안을 검토했습니다.</p><div class="researchnav">'+PHASES.map((a,n)=>'<button class="'+(n===i?'selected':'')+'">'+a.key+'</button>').join('')+'</div>';
- v+='<div><h3>'+q.title+' <span class="badge">'+q.weight+'%</span></h3><p>'+q.detail+'</p></div>';
- v+=q.factors.map(a=>'<div class="factor"><b>'+a.rank+'위</b><span>'+a.name+'<small>개선 과제 · '+a.action+'</small></span><strong>'+a.score+'</strong></div>').join('');
- v+='<p class="fine">군 전문가 20명의 2차 델파이 평가입니다. 일부 요인명은 게임에 맞게 간략히 표현했습니다. %는 영역별 가중치, 순위와 점수는 23개 요인 전체의 중요도 순위와 5점 만점 평균입니다. 김영곤(2025)의 희망전역 예정자 417명 조사와 본 연구의 현장 설문은 별도 자료입니다.</p><p class="fine">김민철 외(2026), 「미래 전장환경에 대비한 육군 중견간부 복무지속성 향상을 위한 정책적 방향 고찰」 표 24~26·36 및 요약서 4~10쪽. 연구진의 제안이며 육군의 공식 입장을 대변하지 않습니다. 게임 내 보상은 연출입니다.</p>';
- dialog('brief','연구 브리핑',v,[['돌아가기',closePanel,1]],'RESEARCH   /   05 AREAS   ·   23 FACTORS');
- all('.researchnav button').forEach((o,k)=>o.onclick=()=>brief(k))
+ const sorted=[...PHASES].sort((a,b)=>a.areaRank-b.areaRank);
+ const factors=PHASES.flatMap(p=>p.factors).sort((a,b)=>a.rank-b.rank);
+ const intro='<p class="briefIntro">임관 5년 차 이상인 장교와 부사관이 계속 복무하려면 무엇을 바꿔야 할까요? 군 전문가 20명이 두 차례 델파이 조사에 참여했습니다.</p>';
+ const nav='<div class="briefKey"><b>영역별 평균 중요도</b><span>5점 만점 · 높은 순</span></div><div class="researchnav" role="group" aria-label="정책 영역 선택">'+sorted.map(p=>
+  '<button type="button" aria-pressed="'+(p===PHASES[i])+'" aria-label="'+p.areaRank+'위 '+p.area+' '+p.mean+'점" data-phase="'+PHASES.indexOf(p)+'"><span>'+p.area+'</span><span class="short">'+p.key+'</span><strong>'+p.mean+'</strong><i><em style="width:'+(Number(p.mean)*20)+'%"></em></i></button>').join('')+'</div>';
+ const top='<p class="briefLeads">세부 요인 1위는 <b>'+factors[0].name+' '+factors[0].score+'점</b>, 2위는 <b>'+factors[1].name+' '+factors[1].score+'점</b>입니다.</p>';
+ const extra='<details class="fieldBrief"><summary>현장 설문 · 응답자 113명</summary><p>전문가 평가와 별도로 진행한 온라인 설문에서 105명(92.9%)은 인원 감소에 따른 업무 과중을 지적했습니다. 92명(81.4%)은 처우 개선을 요구하면 군인정신이 부족하다는 평가를 받을까 우려했습니다. 여러 주제에 응답할 수 있었습니다.</p></details>';
+ const note='<p class="fine">세부 요인별 중요도 평균을 각 영역에서 다시 평균했습니다. 비행 순서와 게임 효과는 연출이며, 제안은 육군의 공식 입장과 다를 수 있습니다.</p><p class="fine">육군 중견간부 복무지속성 연구(2026) · 표 9-2, 24~26, 36</p>';
+ dialog('brief','연구 브리핑',intro+nav+top+'<section id="briefArea" aria-live="polite"></section>'+extra+note,[['돌아가기',closePanel,1]],'RESEARCH   /   05 AREAS   ·   23 FACTORS');
+ const buttons=all('.researchnav button');
+ function showArea(n){
+  const q=PHASES[n];
+  buttons.forEach(btn=>btn.setAttribute('aria-pressed',Number(btn.dataset.phase)===n?'true':'false'));
+  const heading='<h3><span class="badge">영역 '+q.areaRank+'위</span> '+q.title+'</h3>';
+  const proposal='<p class="briefPolicy"><b>정책 제안</b> '+q.detail+'</p>';
+  const items=q.factors.map(a=>{
+   const tied=factors.filter(b=>b.rank===a.rank).length>1;
+   return '<div class="factor"><b>'+(tied?'공동 ':'')+a.rank+'위</b><span>'+a.name+'<small>개선 과제 · '+a.action+'</small></span><strong>'+a.score+'점</strong></div>';
+  }).join('');
+  $('briefArea').innerHTML=heading+proposal+'<div class="briefKey"><b>세부 요인 · 전체 23개 중 순위</b><span>평균 / 5점</span></div>'+items
+ }
+ buttons.forEach(btn=>btn.onclick=()=>showArea(Number(btn.dataset.phase)));
+ showArea(i)
 }
+
 function guide(){
  let mode=prefs.quality==='auto'?'자동':prefs.quality==='low'?'절전':'고화질';
  dialog('guide','조작법 및 설정','<p>3분 체험에서는 복무지속성을 지키며 5개 구역을 지나 마지막 궁전 요새를 격파하세요. 무한 도전은 5분마다 난도가 높아집니다. 구역별 정책 2개 중 하나를 선택하면 비행을 지원합니다.</p><p><b class="badge">에어쇼</b>　편대에 복귀할 때 승리 에어쇼를 선택하거나, 체험에 성공하면 이어지는 공연에서 다섯 가지 묘기를 골라 보세요. 첫 화면에서도 바로 볼 수 있습니다. 숫자 1~5는 묘기 선택, Space는 일시정지, R은 다시 보기입니다. 블랙이글스의 공개 공연을 참고해 게임용으로 재구성했습니다.</p><p><b class="badge">모바일</b>　드래그로 이동합니다. 수동 조준·발사 시 왼쪽은 이동, 오른쪽은 조준·발사입니다. 화면 위의 시점 버튼을 누르면 조종석, 추적, 원경, 2D 순으로 바뀝니다.</p><p><b class="badge">PC</b>　방향키 또는 WASD로 이동, 마우스로 조준, 클릭 또는 J로 발사합니다. Space는 회피, E는 지원, 1·2는 정책 선택, 휠 또는 V는 시점 전환, Esc는 일시정지입니다.</p><div class="row" id="opts"></div><p id="songline" class="fine"></p><p class="fine">기체·계기판·궁전은 비행 게임용 그래픽입니다. 녹색 표시는 회복, 주황색 원은 회피 신호입니다. 자동 저장은 이 기기의 같은 브라우저에서 적용됩니다.</p>',[[eng?'뒤로':'닫기',closePanel,1],...(!eng?[['보스 연습',()=>launch('practice')]]:[])],'FLIGHT MANUAL');
